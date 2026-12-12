@@ -1,4 +1,4 @@
-# 试·片 · Ceramic Archive
+# 试·片 · Ceramic Archives
 
 **独属于陶瓷艺术家的离线试片档案管理APP**
 
