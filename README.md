@@ -24,9 +24,9 @@ Android 6.0 及以上 · v1.0.0-beta · 简体中文 / English · 离线使用
 
 **[下载 Ceramic Archive v1.0.0-beta（Android APK）](https://github.com/webgiszxw/Ceramic-Archives/releases/tag/v1.0.0-beta)**
 
-在发布页的 Assets 下选择 APK，而非源码压缩包。安装后桌面名称为 **Ceramic Archive**，中文项目名为「试·片」。包名保持 `com.glazearchive.app`，版本号为 `1.0.0-beta`，版本代码为 11。
+在发布页的 Assets 下选择 APK，而非源码压缩包。安装后桌面名称为 **Ceramic Archives**，中文项目名为「试·片」。包名保持 `com.glazearchive.app`，版本号为 `1.0.0-beta`，版本代码为 11。
 
-> **从旧版升级前，请先备份。** 在「设置 → 备份与导出」保存 JSON 到应用外，并确认文件完整且不超过 20,000,000 字节。旧版 Debug 与本版发布签名不同，可能无法覆盖安装。请先在另一台设备验证备份能恢复，尤其是照片；未验证前不要卸载旧版。恢复会覆盖设备上的现有档案。
+> **从旧版升级前，请先备份。** 在「设置 → 备份与导出」保存 JSON 到应用外，并确认文件完整且不超过 20 Mb。旧版 Debug 与本版发布签名不同，可能无法覆盖安装。请先在另一台设备验证备份能恢复，尤其是照片；未验证前不要卸载旧版。恢复会覆盖设备上的现有档案。
 
 ### 本版变化
 
