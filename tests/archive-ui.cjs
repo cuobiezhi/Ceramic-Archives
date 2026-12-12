@@ -10,3 +10,8 @@ run("view.mud='M01';view.glaze='W01';view.fire='F01';filter()");assert.equal(els
 assert.equal(run("appBack()"),false);run("go('backup')");assert.match(els.main.innerHTML,/沉浸式状态栏/);assert.equal(run("appBack()"),true);assert.equal(header.hidden,true);
 assert.match(run("control('名称','t',{})"),/type="text"/);assert.match(run("control('备注','t',{})"),/textarea/);
 rows=[[60,550],[30,550],[60,25]].map(a=>({children:a.map(valueAsNumber=>({lastChild:{valueAsNumber}}))}));run("draw()");assert.match(els.plot.innerHTML,/累计时间 · 小时/);assert.match(els.plot.innerHTML,/温度 · ℃/);assert.match(els.schedule.innerHTML,/150 分/);assert.doesNotMatch(els.plot.innerHTML,/NaN/);console.log('PASS: appearance, home/back, facets, sorting, swatches, compact fields, firing chart');
+let night=true;ctx.window.Native.nightMode=()=>night;
+run("pref('mode','跟随系统')");assert.equal(run('document.documentElement.dataset.dark'),true);
+const before=run("cover('M01-W01-F01',{})");night=false;run('theme()');assert.equal(run('document.documentElement.dataset.dark'),false);
+run("pref('accent','珊瑚橙');pref('mode','浅色')");night=true;run('theme()');assert.equal(run('document.documentElement.dataset.dark'),false);
+assert.equal(run("cover('M01-W01-F01',{})"),before);console.log('PASS: Android night mode, manual override and invariant specimen colors');
