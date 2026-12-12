@@ -23,6 +23,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Verify archive UI and render mobile previews
+        run: |
+          node tests/archive-ui.cjs
+          node tests/browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Archive-UI-Previews
+          path: preview-artifacts/*.png
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
