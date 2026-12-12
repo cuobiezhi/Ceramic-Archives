@@ -1,5 +1,8 @@
 name: Build APK
-on: [workflow_dispatch, push]
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -27,13 +30,28 @@ jobs:
         run: |
           node tests/archive-ui.cjs
           node tests/browser-check.cjs
+          node tests/numbering.cjs
+          node tests/interactions.cjs
+          node tests/palette.cjs
+          node tests/layers.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: Archive-UI-Previews
           path: preview-artifacts/*.png
-      - run: gradle assembleDebug --stacktrace
+      - name: Build unsigned release for offline signing
+        run: |
+          gradle assembleRelease --stacktrace
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release-unsigned.apk dist/
+          "$tools/zipalign" -c -v 4 dist/app-release-unsigned.apk
+          "$tools/aapt" dump badging dist/app-release-unsigned.apk > dist/manifest.txt
+          head -n 12 dist/manifest.txt
+          cp "$tools/lib/apksigner.jar" dist/
+          (cd dist && sha256sum app-release-unsigned.apk apksigner.jar > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: GlazeArchive-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Ceramic-Archive-unsigned
+          path: dist/
           if-no-files-found: error
+          retention-days: 7

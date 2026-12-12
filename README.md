@@ -1,8 +1,8 @@
-# 试片 · Glaze Archive
+# 试·片 · Ceramic Archive
 
 **独属于陶瓷艺术家的离线试片档案管理APP**
 
-Android 6.0 及以上 · v0.3.2 · 简体中文 / English · 离线使用
+Android 6.0 及以上 · v1.0.0-beta · 简体中文 / English · 离线使用
 
 同一款青釉，为什么上次出窑偏蓝，这次却偏绿？先找到两块试片，再看看它们用了哪批泥、施了几层釉、放在哪一层窑板上，以及两次烧制的温度和氛围有什么不同。
 
@@ -22,22 +22,18 @@ Android 6.0 及以上 · v0.3.2 · 简体中文 / English · 离线使用
 <a id="install"></a>
 ## 获取与安装
 
-| 项目 | v0.3.2 |
-| --- | --- |
-| 应用名称 | 试片（Glaze Archive） |
-| 系统要求 | Android 6.0 / API 23 及以上，建议使用较新的 Android System WebView |
-| 安装包 | Debug APK，约 1.92 MiB |
-| 应用包名 | `com.glazearchive.app` |
-| 构建版本 | `versionName 0.3.2` · `versionCode 10` |
-| 版本来源 | [对应源码快照](https://github.com/webgiszxw/glaze-archive/tree/241c3c0f2288bd559ba5f43a9610b9b388a1f0d1) · [GitHub Actions 构建记录](https://github.com/webgiszxw/glaze-archive/actions/runs/48958346753) |
+**[下载 Ceramic Archive v1.0.0-beta（Android APK）](https://github.com/webgiszxw/Ceramic-Archives/releases/tag/v1.0.0-beta)**
 
-1. 打开[本次构建](https://github.com/webgiszxw/glaze-archive/actions/runs/48958346753)，在 **Artifacts** 中下载 **GlazeArchive-APK**。不要选仅包含界面截图的 `Archive-UI-Previews`。
-2. 解压 ZIP，将里面的 `app-debug.apk` 传到 Android 设备。若已直接取得 `GlazeArchive-v0.3.2-debug.apk`，可跳过解压。
-3. 打开 APK，按系统提示安装。首次启动后，从底部的「试片」进入建档流程。
+在发布页的 Assets 下选择 APK，而非源码压缩包。安装后桌面名称为 **Ceramic Archive**，中文项目名为「试·片」。包名保持 `com.glazearchive.app`，版本号为 `1.0.0-beta`，版本代码为 11。
 
-GitHub Actions 产物有保留期限，下载可能需要登录 GitHub。若产物已过期，可从上方源码快照[重新构建](#build)。
+> **从旧版升级前，请先备份。** 在「设置 → 备份与导出」保存 JSON 到应用外，并确认文件完整且不超过 20,000,000 字节。旧版 Debug 与本版发布签名不同，可能无法覆盖安装。请先在另一台设备验证备份能恢复，尤其是照片；未验证前不要卸载旧版。恢复会覆盖设备上的现有档案。
 
-> **已安装旧版？请先导出 JSON 备份。** 不同构建的 Debug 签名可能不同。如果系统拒绝覆盖安装，不要直接卸载旧版。先把备份保存到应用之外，并确认文件可读。卸载应用或清除应用数据可能导致本机档案及照片丢失。
+### 本版变化
+
+- 支持复合釉实验：同组编号按底釉到面釉记录，顺序不同即为不同试片。
+- 新建泥料、釉料或烧制档案时预填下一个可用编号。长按釉料页的「＋」1.4 秒，输入字母并选择 2–10 条，可一次建好一组空白釉料档案。新前缀从 01 开始，已有前缀接最大序号。
+- 五个主页面可横向滑动。试片上的花釉、透明釉示意图和缺陷提示便于快速辨识，示意图不预测烧成效果。
+- JSON 备份自动带本地时间，例如 `Ceramic-Archives-backup-20261212183005.json`。同一会话内连续同秒导出会追加序号。
 
 <a id="start"></a>
 ## 第一次建档：同一窑里的两款釉和一块对照
@@ -77,6 +73,18 @@ GitHub Actions 产物有保留期限，下载可能需要登录 GitHub。若产�
 
 新增烧制记录 `F02`，复用上次保存的升温曲线预设，再选择 `M01` 和 `K01` 生成 `M01-K01-F02`。在试片页搜索 `M01-K01`，即可把两次结果放在同一列表里核对。
 
+### 叠釉与单釉怎样对比？
+
+「添加另一种釉料」另做一块试片；「叠加另一种釉料」在最后一块试片上加一层。比如固定泥料 M01 和窑次 F01：
+
+| 编号 | 从底到面的施釉顺序 |
+| --- | --- |
+| M01-K01-F01 | 只施青瓷釉 |
+| M01-K01+K02-F01 | 先青瓷釉，再乳白釉 |
+| M01-K02+K01-F01 | 先乳白釉，再青瓷釉 |
+
+可继续添加面釉，或在生成前点 × 移除该层。W00 为不施釉对照，不参与叠釉。按釉料筛选时，上例三块试片都能通过 K01 找到。已存在的相同编号会跳过。
+
 <a id="ids"></a>
 ## 编号规则与档案关系
 
@@ -95,7 +103,7 @@ M01  -  K01V02  -  F03
 | 不施釉对照 | `W00` 为系统保留编号，批量建档时直接选择 | `M01-W00-F01` |
 | 试片 | 泥料编号－釉料编号－烧制编号，使用半角连字符 | `M01-K01V02-F03` |
 
-- 新建时会去除编号首尾空格，并将英文字母转换为大写。已保存档案的编号不在编辑页中直接修改。
+- 新建时会去除编号首尾空格，并将英文字母转换为大写。编辑已有编号时，应用会提示受影响的试片数量。确认后同步更新关联编号（含中间釉层），取消则不保存；遇到冲突不会覆盖原档案。
 - 每个组合只生成一条试片档案。同一次建档中重复选择相同釉料，也只会生成一条。
 - **配方改版时建议新建版本编号。** 试片通过编号读取关联档案，材料名称等信息不是永久快照。直接改写旧配方，会影响日后对历史记录的解读。
 - 同泥料、同釉料、同窑次的多个重复样本，当前没有独立的重复样本序号。可用备注与多张照片区分，避免误以为重复建档会新增卡片。
@@ -107,7 +115,7 @@ M01  -  K01V02  -  F03
 
 | 观察项目 | 可记录内容 |
 | --- | --- |
-| 色调 | 白、灰、黑、红、橙、黄、绿、青、蓝、紫、棕 |
+| 色调 | 白、灰、黑、红、橙、黄、绿、青、蓝、紫、棕、花、透明 |
 | 光泽 | 无光、蜡光、丝光、柔光、亮光 |
 | 流动性 | 无、弱、中、强 |
 | 遮盖力 | 强、中、弱；保存在详情中，不作为卡片标签 |
@@ -177,16 +185,16 @@ M01  -  K01V02  -  F03
 | --- | --- | --- |
 | JSON 备份 | 换机、升级、长期归档 | 泥料、釉料、烧制、试片、曲线预设和已保存的照片 |
 | 恢复备份 | 将 JSON 中的档案恢复到本机 | 确认后覆盖当前档案，不合并、不自动去重 |
-| CSV 导出 | 用表格软件整理和分析 | 全部试片编号及文字结果字段，包括遮盖力；不含照片、完整材料库或曲线预设 |
+| CSV 导出 | 用表格软件整理和分析 | 全部试片编号及文字结果字段，包括遮盖力及从底到面的釉层顺序；不含照片、完整材料库或曲线预设 |
 
 **建议的迁移顺序**
 
-1. 在旧设备进入「设置 → 备份与导出 → JSON 备份」，将文件保存到应用之外。建议在文件名中加上日期。
+1. 在旧设备进入「设置 → 备份与导出 → JSON 备份」，将文件保存到应用之外。文件名自动附加导出时间。
 2. 检查备份文件大小并另存一份。若新设备已有记录，先将新设备的档案单独导出。
 3. 在新设备安装应用，选择「恢复备份」，选中 JSON 文件，核对后确认覆盖。
 4. 对比基础档案数量，并抽查带照片的试片、关联釉料及曲线预设。确认完整后再清理旧设备。
 
-> **v0.3.2 的 Android 恢复入口最多读取 20,000,000 字节的 JSON 文件。** 照片较多时，导出的 JSON 可能超过此限制。请在卸载、换机或清空数据之前检查文件大小；如果已超限，请保留原设备和原始备份，勿将 CSV 当作完整备份。
+> **v1.0.0-beta 的 Android 恢复入口最多读取 20,000,000 字节的 JSON 文件。** 照片较多时，导出的 JSON 可能超过此限制。请在卸载、换机或清空数据之前检查文件大小；如果已超限，请保留原设备和原始备份，勿将 CSV 当作完整备份。
 
 JSON 包含配方、备注及照片，请按私人档案妥善保存。语言、显示偏好和输入建议缓存不属于上述档案备份范围。
 
@@ -214,46 +222,25 @@ JSON 包含配方、备注及照片，请按私人档案妥善保存。语言、
 <a id="build"></a>
 ## 开发与构建
 
-本版本使用 Android 原生外壳和本地 WebView。界面与档案逻辑位于单文件 HTML 中；Android 层负责文件选择、系统相机、备份文件读写、系统栏及返回键交互。
+运行环境：JDK 17、Gradle 8.9、Android SDK 35 与 Build Tools 35.0.0、Node.js 和 Chrome。可用 CHROME_BIN 指定浏览器路径。
 
-| 层级 | 实现 |
-| --- | --- |
-| 前端 | HTML、CSS、JavaScript，资源随 APK 分发 |
-| 本地数据 | localStorage 保存档案及偏好，IndexedDB 保存照片 |
-| Android | Java、WebView、AndroidX FileProvider |
-| 构建工具 | JDK 17、Gradle 8.9、Android SDK 35、Build Tools 35.0.0 |
-| 自动化验证 | Node.js 数据与交互测试、无头 Chrome 界面检查、GitHub Actions |
-
-### 对应版本的主要文件
-
-- [界面与离线逻辑](https://github.com/webgiszxw/glaze-archive/blob/241c3c0f2288bd559ba5f43a9610b9b388a1f0d1/app/src/main/assets/index.html)
-- [Android 主界面与文件桥接](https://github.com/webgiszxw/glaze-archive/blob/241c3c0f2288bd559ba5f43a9610b9b388a1f0d1/app/src/main/java/com/glazearchive/app/MainActivity.java)
-- [Android 清单](https://github.com/webgiszxw/glaze-archive/blob/241c3c0f2288bd559ba5f43a9610b9b388a1f0d1/app/src/main/AndroidManifest.xml)
-- [构建和测试工作流](https://github.com/webgiszxw/glaze-archive/blob/241c3c0f2288bd559ba5f43a9610b9b388a1f0d1/.github/workflows/build.yml)
-
-### 从源码复现 v0.3.2
-
-以下命令固定到本次成功构建的提交，不依赖默认分支当前指向的版本。运行前请安装上表工具，并配置 Android SDK 环境变量。浏览器测试默认调用 `google-chrome`，其他安装位置可通过 `CHROME_BIN` 指定。
-
-```bash
-git clone --branch ui/mobile-0.2.1 https://github.com/webgiszxw/glaze-archive.git
-cd glaze-archive
-git checkout --detach 241c3c0f2288bd559ba5f43a9610b9b388a1f0d1
-
+```sh
+git clone https://github.com/webgiszxw/Ceramic-Archives.git
+cd Ceramic-Archives
+git checkout v1.0.0-beta
 node tests/archive-ui.cjs
 node tests/browser-check.cjs
-gradle assembleDebug --stacktrace
+node tests/numbering.cjs
+node tests/interactions.cjs
+node tests/palette.cjs
+node tests/layers.cjs
+gradle assembleRelease
 ```
 
-构建完成后，APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。使用 GitHub Actions 时，工作流会另外上传界面预览和 APK 两份产物。
+[主界面](app/src/main/assets/index.html) · [Android 文件及相机桥接](app/src/main/java/com/glazearchive/app/MainActivity.java) · [构建流程](.github/workflows/build.yml)
 
-### v0.3.2 构建信息
+Actions 生成未签名 Release 包，发布包在本地签名后上传。自编译版本需自行签名，不能用不同证书覆盖官方安装包。请勿向仓库提交密钥和口令。
 
-- 源码提交：[`241c3c0`](https://github.com/webgiszxw/glaze-archive/commit/241c3c0f2288bd559ba5f43a9610b9b388a1f0d1)
-- 本次分发的 **APK 文件** SHA-256（不是外层 ZIP）：
+## 致谢
 
-```text
-EDB84E7FA9DE34BB993CAA384B1BD362AE6D24184F7C63B579BE100BCF098BD4
-```
-
-该校验值用于核对本次提供的 APK。重新构建的 Debug 包可能因签名等因素产生不同的校验值。构建与浏览器回归测试已通过；系统相机、图库及覆盖安装仍需在目标 Android 设备上验证。
+感谢 **Varvara Kucherova** 与 **Perasperadastra School** 在 Behance 上分享的 [ABC app | UX / UI](https://www.behance.net/gallery/196137615/ABC-app-UX-UI)。项目的配色、圆角卡片和移动端信息层级给了「试·片」许多设计灵感。陶艺档案的交互与实现由本项目独立完成。

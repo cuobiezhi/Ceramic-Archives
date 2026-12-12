@@ -3,3 +3,8 @@ local.properties
 **/build/
 *.jks
 *.keystore
+
+*.p12
+*.pfx
+*.apk
+preview-artifacts/
