@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(process.argv[2]||'app/src/main/assets/index.html','utf8').split('<script>')[1].split('</script>')[0];
+const els={},header={},node=id=>els[id]||=( {value:'',innerHTML:''} );let rows=[],bars=[];
+const ctx={document:{documentElement:{dataset:{},style:{setProperty(){}}},getElementById:node,querySelector:s=>s==='body>header'?header:null,querySelectorAll:()=>rows,addEventListener(){}},localStorage:{getItem(){},setItem(){}},window:{scrollTo(){},addEventListener(){},Native:{bars(){}}},Native:{bars:(...a)=>bars.push(a)},matchMedia:()=>({matches:false,addListener(){}}),assert,confirm:()=>true};
+vm.createContext(ctx);const run=s=>vm.runInContext(s,ctx);
+run(src);assert.equal(header.hidden,true);assert.deepEqual(bars.at(-1),[true,false]);run("pref('mode','深色')");assert.deepEqual(bars.at(-1),[true,true]);run("immersive=false;theme()");assert.deepEqual(bars.at(-1),[false,true]);
+run("db={mud:{M01:{泥胎颜色:'深色'}},glaze:{W01:{色调:'蓝'}},fire:{},tiles:{'M01-W01-F01':{createdAt:5,名称:'B'},'M02-W02-F02':{createdAt:10,名称:'A'},'M01-W01-F01-A':{}}};render()");
+assert.ok(els.items.innerHTML.indexOf('M02-W02-F02')<els.items.innerHTML.indexOf('M01-W01-F01'));assert.match(els.items.innerHTML,/--clay:#695344;--coat:#6789b3/);
+run("view.mud='M01';view.glaze='W01';view.fire='F01';filter()");assert.equal(els.resultCount.textContent,'2 条');run("view.sort='za';filter()");assert.ok(els.items.innerHTML.indexOf('data-key="M01-W01-F01-A"')<els.items.innerHTML.indexOf('data-key="M01-W01-F01"'));
+assert.equal(run("appBack()"),false);run("go('backup')");assert.match(els.main.innerHTML,/沉浸式状态栏/);assert.equal(run("appBack()"),true);assert.equal(header.hidden,true);
+assert.match(run("control('名称','t',{})"),/type="text"/);assert.match(run("control('备注','t',{})"),/textarea/);
+rows=[[60,550],[30,550],[60,25]].map(a=>({children:a.map(valueAsNumber=>({lastChild:{valueAsNumber}}))}));run("draw()");assert.match(els.plot.innerHTML,/累计时间 · 小时/);assert.match(els.plot.innerHTML,/温度 · ℃/);assert.match(els.schedule.innerHTML,/150 分/);assert.doesNotMatch(els.plot.innerHTML,/NaN/);console.log('PASS: appearance, home/back, facets, sorting, swatches, compact fields, firing chart');
