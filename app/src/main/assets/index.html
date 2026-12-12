@@ -1,69 +1,648 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eff0f6"><title>试片 · Glaze Archive</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>试片 · Glaze Archive</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M29%200H71Q100%200%20100%2029V71Q100%20100%2071%20100H29Q0%20100%200%2071V29Q0%200%2029%200Z%22%2F%3E%3Cpath%20fill%3D%22%23DFF37D%22%20d%3D%22M15%2046%20Q14%2048%2016.5%2048%20H45%20Q47%2048%2046.2%2045.6%20L34%2016%20Q33%2013.6%2031.6%2016%20Q23%2026%2015%2046Z%22%2F%3E%3Cpath%20fill%3D%22%23EE5E37%22%20d%3D%22M61%2015H76Q85%2015%2085%2024V38Q85%2047%2076%2047H61Q52%2047%2052%2038V24Q52%2015%2061%2015Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M66.3%2021.6%20A2.2%202.2%200%201%200%2070.7%2021.6%20A2.2%202.2%200%201%200%2066.3%2021.6Z%22%2F%3E%3Cpath%20fill%3D%22%234558C8%22%20d%3D%22M14%2068.5%20A16.5%2016.5%200%201%200%2047%2068.5%20A16.5%2016.5%200%201%200%2014%2068.5Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M19%2068.5%20C19%2061.9%2024%2057%2030.5%2057%20C32.2%2057%2032.2%2059.2%2030.5%2059.3%20C25.3%2059.5%2021.5%2063.4%2021.3%2068.5%20C21.2%2070.2%2019%2070.2%2019%2068.5Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B8F3%22%20d%3D%22M59.6%2059.6%20C60%2048.6%2077%2048.6%2077.4%2059.6%20C88.4%2060%2088.4%2077%2077.4%2077.4%20C77%2088.4%2060%2088.4%2059.6%2077.4%20C48.6%2077%2048.6%2060%2059.6%2059.6Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M63%2068.5%20A5.5%205.5%200%201%200%2074%2068.5%20A5.5%205.5%200%201%200%2063%2068.5Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B8F3%22%20d%3D%22M64.5%2068.5%20A4%204%200%201%200%2072.5%2068.5%20A4%204%200%201%200%2064.5%2068.5Z%22%2F%3E%3C%2Fsvg%3E"><style>
 /* Collection system · all views share one scale and one 24-unit icon grid. */
 @font-face{font-family:ABCDisplay;src:local("SF Pro Display Light");font-weight:300}
 @font-face{font-family:ABCDisplay;src:local("SF Pro Display Regular"),local("SF Pro Display");font-weight:400}
-:root{color-scheme:light;--paper:#eff0f6;--surface:#fff;--field:#f6f7fa;--ink:#292b2d;--muted:#595e67;--line:#d0d3dc;--purple:#d9b8f3;--flax:#dff37d;--apricot:#ffc4a9;--blue:#4558c8;--accent:#4558c8;--dock:#fff;--active:#292b2d;--inactive:#60656e;--on-action:#fff;--action:#292b2d;--focus:#4558c8;--label:#25272a;--type:ABCDisplay,-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font:400 16px/1.48 var(--type);font-variant-numeric:tabular-nums}
+:root{color-scheme:light;--paper:#fff;--surface:#fff;--field:#eff0f6;--ink:#292b2d;--muted:#595e67;--line:#d0d3dc;--purple:#d9b8f3;--flax:#dff37d;--salmon:#ee5e37;--blue:#4558c8;--accent:#4558c8;--dock:#fff;--active:#292b2d;--inactive:#60656e;--on-action:#fff;--action:#292b2d;--focus:#4558c8;--label:#151719;--type:ABCDisplay,-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font:400 16px/1.48 var(--type);font-variant-numeric:tabular-nums}
 [data-dark=true]{--paper:#1c1e22;--surface:#292b2d;--field:#313439;--ink:#f2f3f7;--muted:#b7bbc5;--line:#474a51;--dock:#292b2d;--active:#fff;--inactive:#b7bbc5;--action:#dff37d;--on-action:#222529;--focus:#d9b8f3;--accent:#c9cfff}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}main{max-width:720px;margin:auto;padding:32px clamp(16px,4.7vw,32px) 112px}h1,h2,h3,p,fieldset{margin:0}h1,h2,h3,button,legend{font-weight:400}h1{font-size:clamp(36px,8vw,48px);letter-spacing:-.045em;line-height:1.12;overflow-wrap:anywhere}h2{font-size:28px;line-height:1.2}h3,legend{font-size:20px;line-height:1.3}small,.muted,.hint{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;touch-action:manipulation}button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5;cursor:default}:is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--focus);outline-offset:2px}svg{display:inline-block;vertical-align:middle}button svg,.search svg,.entry-mark svg,.data-action svg,.empty svg,summary svg{width:22px;height:22px;flex:none}.heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 22px}.heading p{margin-top:8px}.new-record{border:0;color:var(--on-action);background:var(--action);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none}.new-record svg{width:24px;height:24px}
-.searchbar{display:flex;gap:8px;align-items:center;margin:0 0 15px}.search{display:flex;align-items:center;flex:1;min-width:0;border-radius:14px;padding:0 12px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}.search input{border:0;background:none;min-width:0;margin:0;padding-inline:9px}.filter-open{width:46px;padding:0}.facets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filterbox{background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:14px}.filterbox>summary{display:none}.list-heading{display:flex;align-items:center;gap:8px;margin:22px 0 10px}.list-heading h2{font-size:20px}.counter{border:1px solid var(--line);border-radius:7px;min-width:24px;text-align:center;padding:1px 5px;font-size:13px;color:var(--muted)}#tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}#tools button{border:0;background:none;text-decoration:underline;padding:3px 5px;font-size:13px}#tools span{font-size:13px}#tools button:disabled{text-decoration:none}
-#items,.collection-stack{display:grid;gap:9px}.entry,.guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;width:100%;text-align:left;border:0;border-radius:17px;padding:16px 18px;color:var(--label);background:var(--card,#d9b8f3);user-select:none;-webkit-user-select:none}.entry[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--label);outline:2px solid var(--focus)}.entry[aria-pressed=true] .round-end{font-size:0;background:#292b2d;color:white}.entry[aria-pressed=true] .round-end svg{display:none}.entry[aria-pressed=true] .round-end:after{content:'✓';font-size:18px}
-.record-top,.record-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.record-top{font-size:12px;line-height:1.25}.record-title{font-size:clamp(21px,5.2vw,28px);font-weight:400;line-height:1.22;letter-spacing:-.03em;overflow-wrap:anywhere}.record-info{display:grid;gap:8px;min-width:0}.record-code{font-size:12px;overflow-wrap:anywhere}.record-foot{grid-column:1/-1;border-top:1px solid #292b2d33;margin-top:3px;padding-top:9px;justify-content:space-between;font-size:12px}.tag{display:inline-block;padding:2px 8px;border:1px solid #292b2d57;border-radius:6px;font-size:12px}.round-end{display:grid;place-items:center;border:1px solid #292b2d66;border-radius:50%;width:30px;height:30px}.round-end svg{width:18px;height:18px}.specimen{position:relative;display:grid;place-items:end center;isolation:isolate;width:34px;height:48px;border:1px solid #292b2d66;border-radius:4px;background:var(--clay);overflow:hidden}.specimen:before{content:'';position:absolute;z-index:-1;inset:12px 0 8px;background:var(--coat);border-block:1px solid #292b2d44}.specimen:after{content:'';position:absolute;top:3px;left:calc(50% - 2px);width:4px;height:4px;background:#554c43;border-radius:50%}.specimen span{display:none}
-.guide{min-height:96px}.guide .record-top{margin-bottom:5px}.guide .guide-symbol{width:40px;height:40px;display:grid;place-items:center;border:1px solid #292b2d66;border-radius:12px}.guide-symbol svg{width:25px;height:25px}.guide small{color:#36393d}.intro{max-width:35em;font-size:14px;color:var(--muted);margin:4px 0 12px}.empty,.panel,fieldset,.form-sheet,.data-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}.empty{text-align:center;padding:32px 16px}.empty h3{margin:10px 0 4px}.empty p{font-size:14px;color:var(--muted)}.section-title{font-size:20px;margin:24px 0 12px}.form-fields{display:grid;gap:17px}.form-sheet{margin-top:12px}.suggest label,label{display:block;font-size:14px}input,select,textarea{display:block;width:100%;min-width:0;margin:6px 0 0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);accent-color:var(--accent);scroll-margin-block:92px}textarea{overflow-y:auto;resize:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}input[type=hidden]{display:none}input[type=range]{padding:0}fieldset{min-width:0;padding:12px 14px 15px}fieldset legend{font-size:15px;padding-inline:4px}fieldset label+label{margin-top:12px}button.primary{background:var(--action);color:var(--on-action);border:0}.wide{width:100%}.actions{display:flex;gap:10px;margin:18px 0}.actions .primary{flex:1}.back{padding:4px 0;border:0;background:transparent;color:var(--muted);font-size:14px;margin-bottom:12px}.back svg{width:17px}.selection-count{font-size:14px;margin:12px 0}.hint{margin-top:10px}
-.hints{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:4px 0}.hints button{display:block;width:100%;text-align:left;background:none;border:0}.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:6px 10px}.swatches button{padding:4px;font-size:14px}.swatches button:before{content:'';display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--chip);border:1px solid #8887;margin-right:4px}.swatches [aria-pressed=true]{outline:2px solid var(--accent)}.stage{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.stage label+label{margin:0}#plot{width:100%;height:auto;margin-top:12px}#plot text{fill:var(--muted);font:11px var(--type)}.gridline{fill:none;stroke:var(--line)}#schedule table{width:100%;border-collapse:collapse;font-size:13px}#schedule th,#schedule td{text-align:right;border-bottom:1px solid var(--line);padding:8px 3px}#schedule :is(th,td):first-child{text-align:left}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:8px 14px;touch-action:manipulation}button:active:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5;cursor:default}:is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--focus);outline-offset:2px}svg{display:inline-block;vertical-align:middle}button svg,.search svg,.entry-mark svg,.data-action svg,.empty svg,summary svg{width:22px;height:22px;flex:none}.heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0 22px}.heading p{margin-top:8px}.new-record{border:0;color:var(--on-action);background:var(--action);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none}.new-record svg{width:24px;height:24px}
+.searchbar{display:flex;gap:8px;align-items:center;margin:0 0 15px}.search{display:flex;align-items:center;flex:1;min-width:0;border-radius:14px;padding:0 12px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}.search input{border:0;background:none;min-width:0;margin:0;padding-inline:9px}.filter-open{width:46px;padding:0}.facets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filterbox{background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:24px;margin-bottom:14px}.filterbox>summary{display:none}.list-heading{display:flex;align-items:center;gap:8px;margin:22px 0 10px}.list-heading h2{font-size:20px}.counter{border:1px solid var(--line);border-radius:7px;min-width:24px;text-align:center;padding:1px 5px;font-size:13px;color:var(--muted)}#tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}#tools button{color:var(--control);background:transparent;border:1px solid currentColor;border-radius:999px;text-decoration:none;padding:0 14px;min-height:44px;font-size:14px}
+#tools button:disabled{opacity:.45}
+@media(max-width:360px){#tools button{padding-inline:10px}#tools span{font-size:12px}}#tools span{font-size:13px}#tools button:disabled{text-decoration:none}
+#items,.collection-stack{display:grid;gap:9px}.entry,.guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;width:100%;text-align:left;border:0;border-radius:17px;padding:16px 18px;color:var(--label);background:var(--card,#d9b8f3);user-select:none;-webkit-user-select:none}.entry[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--selection);outline:none}
+.record-top,.record-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.record-top{font-size:12px;line-height:1.25}.record-title{font-size:clamp(21px,5.2vw,28px);font-weight:400;line-height:1.22;letter-spacing:-.03em;overflow-wrap:anywhere}.record-info{display:grid;gap:8px;min-width:0}.record-code{font-size:12px;overflow-wrap:anywhere}.record-foot{grid-column:1/-1;margin-top:3px;padding-top:9px;justify-content:space-between;font-size:12px}.tag{display:inline-block;padding:2px 8px;border:1px solid #292b2d57;border-radius:6px;font-size:12px}.round-end{display:grid;place-items:center;border:1px solid #292b2d66;border-radius:50%;width:30px;height:30px}.round-end svg{width:18px;height:18px}.specimen{position:relative;display:grid;place-items:end center;isolation:isolate;width:clamp(48px,14vw,64px);height:auto;aspect-ratio:2/3;border:0;border-radius:8px;background:var(--clay);overflow:hidden}.specimen:before{content:'';position:absolute;z-index:-1;inset:22% 0 12%;background:var(--coat)}.specimen:after{content:'';position:absolute;top:11%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:var(--card);border-radius:50%}.specimen span{display:none}
+.guide{min-height:96px}.guide .record-top{margin-bottom:5px}.guide .guide-symbol{width:40px;height:40px;display:grid;place-items:center;border:1px solid #292b2d66;border-radius:12px}.guide-symbol svg{width:25px;height:25px}.guide small{color:#36393d}.intro{max-width:35em;font-size:14px;color:var(--muted);margin:4px 0 12px}.empty,.panel,fieldset,.form-sheet,.data-group{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px}.empty{text-align:center;padding:32px 16px}.empty h3{margin:10px 0 4px}.empty p{font-size:14px;color:var(--muted)}.section-title{font-size:20px;margin:24px 0 12px}.form-fields{display:grid;gap:17px}.form-sheet{margin-top:12px}.suggest label,label{display:block;font-size:14px}input,select,textarea{display:block;width:100%;min-width:0;margin:6px 0 0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:24px;background:var(--field);color:var(--ink);accent-color:var(--accent);scroll-margin-block:92px}textarea{overflow-y:auto;resize:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}input[type=hidden]{display:none}input[type=range]{padding:0}fieldset{min-width:0;padding:12px 14px 15px}fieldset legend{font-size:15px;padding-inline:4px}fieldset label+label{margin-top:12px}button.primary{background:var(--action);color:var(--on-action);border:0}.wide{width:100%}.actions{display:flex;gap:10px;margin:18px 0}.actions .primary{flex:1}.back{padding:4px 0;border:0;background:transparent;color:var(--muted);font-size:14px;margin-bottom:12px}.back svg{width:17px}.selection-count{font-size:14px;margin:12px 0}.hint{margin-top:10px}
+.hints{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:4px 0}.hints button{display:block;width:100%;text-align:left;background:none;border:0}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.swatches button{display:grid;grid-template-rows:28px auto;gap:5px;position:relative;min-width:0;padding:5px;border-radius:20px;font-size:14px;line-height:20px;color:var(--ink);background:var(--surface)}
+.swatches button:before{content:'';background:var(--chip);border-radius:16px 16px 8px 8px;box-shadow:inset 0 0 0 1px #292b2d33}
+.swatches [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);font-weight:500}
+.swatches [aria-pressed=true]:after{content:'';position:absolute;right:9px;top:10px;width:18px;height:18px;border-radius:50%;background:#292b2d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9l3 3 5-6' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover;box-shadow:0 0 0 1px white}
+.swatches button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.stage{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.stage label+label{margin:0}#plot{width:100%;height:auto;margin-top:12px}#plot text{fill:var(--muted);font:11px var(--type)}.gridline{fill:none;stroke:var(--line)}#schedule table{width:100%;border-collapse:collapse;font-size:13px}#schedule th,#schedule td{text-align:right;border-bottom:1px solid var(--line);padding:8px 3px}#schedule :is(th,td):first-child{text-align:left}
 .appearance summary{min-height:44px;cursor:pointer;font-size:20px}.appearance small{display:block}.appearance .form-fields{border-top:1px solid var(--line);padding-top:14px}.switch{display:flex;align-items:center;justify-content:space-between}.switch input{width:22px;min-height:22px;margin:0}.data-group{padding:0 14px}.data-action{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:0;background:transparent;text-align:left;padding:15px 2px}.data-action+.data-action{border-top:1px solid var(--line)}.data-action .entry-text{display:grid;flex:1}.data-action small{margin-top:4px}.data-action>svg:last-child{width:16px}
 nav{position:fixed;z-index:10;inset:auto 0 0;background:var(--dock);border-top:1px solid var(--line);display:flex;justify-content:center;padding:5px 8px max(5px,env(safe-area-inset-bottom));gap:3px}nav button{width:20%;max-width:100px;min-width:0;display:grid;justify-items:center;align-content:center;gap:3px;background:none;border:0;color:var(--inactive);font-size:12px;min-height:58px;padding:3px}nav .navicon{width:34px;height:27px;display:grid;place-items:center;border-radius:9px}nav svg{width:22px;height:22px}nav button[aria-current=page]{color:var(--active)}nav button[aria-current=page] .navicon{background:var(--active);color:var(--dock)}
 @media(min-width:650px){main{padding-top:42px}.entry,.guide{padding:20px 24px}}@media(max-width:350px){main{padding-inline:12px}.stage{gap:4px}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.list-heading{flex-wrap:wrap}}
-.search:focus-within{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}.search input:focus,.search input:focus-visible{outline:none;box-shadow:none;appearance:none}nav{inset:auto 16px max(14px,env(safe-area-inset-bottom));margin:auto;max-width:490px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;box-shadow:0 5px 18px #1616201a}nav button[aria-current=page] .navicon{background:none;color:inherit}nav button{font-weight:300;font-size:clamp(10px,2.9vw,12px)}nav button[aria-current=page]{font-weight:400}main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}.entry{min-height:30vh;min-height:clamp(192px,30svh,360px);border-radius:26px;padding:clamp(18px,5vw,28px);grid-template-rows:1fr auto;align-items:start}.record-info{gap:14px}.record-title{font-size:clamp(26px,7.5vw,36px);line-height:1.1}.record-top{font-size:14px}.record-foot{padding-top:14px;border-top:1px solid #292b2d66}.record-foot .round-end{background:#292b2d;color:white;width:36px;height:36px}.tag{border-radius:99px;font-size:14px;overflow-wrap:anywhere;max-width:80%}.language{margin-bottom:14px}.list-heading{flex-wrap:wrap}html:lang(en){--type:ABCDisplay,-apple-system,BlinkMacSystemFont,"Roboto","Helvetica Neue",Arial,sans-serif;font-family:var(--type);font-weight:300}html:lang(en) h1{font-size:clamp(34px,10vw,48px);font-weight:400}html:lang(en) .record-title{font-weight:400;letter-spacing:-.04em}html:lang(en) .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}html:lang(en) .swatches button{font-size:12px}html:lang(en) .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}</style></head><body><main id="main"></main><nav id="nav" aria-label="应用导航"></nav><script>
-const words={"试片":"Tiles","泥料":"Clay","釉料":"Glazes","烧制":"Firings","设置":"Settings","我的试片":"My test tiles","泥料库":"Clay library","釉料库":"Glaze library","烧制记录":"Firing log","应用导航":"Navigation","创建试片":"Create tiles","新增档案":"New record","搜索名称或编号":"Search by name or ID","筛选与排序":"Filter & sort","全部试片":"All tiles","全部档案":"All records","全部":"All","排序":"Sort by","创建时间 ↓":"Newest first","创建时间 ↑":"Oldest first","名称 A–Z":"Name A–Z","名称 Z–A":"Name Z–A","管理试片":"Manage","已记录":"Recorded","待记录":"Not recorded","删除":"Delete","完成":"Done","材料与窑次已齐备，可以创建第一块试片。":"Tap + to create your first tile.","建档前，先准备泥料、釉料和烧制记录。":"Start with a clay body, a glaze and a firing.","没有匹配的档案":"No matches","还没有档案":"No records yet","试试其他关键词或筛选条件。":"Try another search or filter.","点右上角的加号，建立第一条记录。":"Tap + to add your first record.","返回档案":"Back to records","编辑实验记录":"Edit record","新建记录":"New record","编号":"ID","名称":"Name","品牌":"Brand","类型":"Type","泥料批号":"Clay batch","泥胎颜色":"Clay body tone","烧成特性":"Firing characteristics","色调":"Hue","配方及比例":"Recipe and proportions","釉浆比重":"Specific gravity","烧制日期与时间":"Firing date and time","素烧温度":"Bisque temperature","釉烧温度":"Glaze temperature","保温时间":"Hold time","升温曲线":"Firing curve","冷却方式":"Cooling method","测温锥结果":"Witness cone result","光泽":"Sheen","遮盖力":"Opacity","表面质感":"Texture","缺陷":"Defects","施釉":"Glaze application","方式":"Method","厚度":"Thickness","窑内位置":"Kiln position","备注":"Notes","保存记录":"Save record","取消":"Cancel","返回试片":"Back to tiles","批量建档":"Create tiles","同一泥料、同一窑次，多种釉料":"One clay body and firing, multiple glazes","01　固定实验条件":"01　Test conditions","02　选择釉料":"02　Choose glazes","烧制批次":"Firing batch","请先新增泥料":"Add a clay body first","请先新增烧制记录":"Add a firing first","请选择釉料":"Select a glaze","W00 · 不施釉对照":"W00 · Unglazed control","添加另一种釉料":"Add another glaze","附加釉料":"Additional glaze","生成试片档案":"Create tile records","已有的试片编号会自动跳过，不覆盖历史记录。":"Existing IDs will be skipped.","外观与本地档案":"Appearance and local records","语言":"Language","外观":"Appearance","显示模式 · 状态栏":"Theme and status bar","沉浸式状态栏":"Blend status bar","让状态栏与页面同色，时间和通知仍然可见。":"Match the page background while keeping notifications visible.","显示模式":"Theme","跟随系统":"System default","浅色":"Light","深色":"Dark","中性":"Medium","数据管理":"Storage","卸载应用可能丢失记录。建议在应用升级或更换手机前导出 JSON 备份。":"Export a JSON backup before uninstalling, upgrading or switching phones.","备份与导出":"Backup and export","JSON 备份":"JSON backup","导出全部试片和关联档案":"Export all tiles and linked records","恢复备份":"Restore backup","导入 JSON，确认后覆盖当前记录":"Import JSON and confirm replacement","CSV 导出":"Export CSV","导出试片效果记录，便于表格分析":"Export observations for spreadsheets","关于试片":"About","Glaze Archive · 0.3.1 · 离线材料档案":"Glaze Archive · 0.3.1 · Offline materials archive","请选择":"Select…","白":"White","灰":"Grey","黑":"Black","红":"Red","橙":"Orange","黄":"Yellow","绿":"Green","青":"Teal","蓝":"Blue","紫":"Purple","棕":"Brown","未选择":"None selected","无光":"Matte","腊光":"Waxy","丝光":"Satin","柔光":"Soft sheen","亮光":"Glossy","上层":"Upper","中层":"Middle","下层":"Lower","浸釉":"Dipping","淋釉":"Pouring","刷釉":"Brushing","喷釉":"Spraying","请选择方式":"Select a method","按顺序配置每段时长和终点温度":"Set each duration and target temperature.","＋ 添加阶段":"+ Add stage","时长（分）":"Time (min)","终温（℃）":"Target (°C)","删除阶段":"Remove stage","累计时间与温度曲线":"Firing curve","温度 · ℃":"Temp · °C","累计时间 · 小时":"Elapsed time · h","累计时间 · 分":"Elapsed time · min","阶段":"Stage","终温":"Target","时长":"Duration","累计":"Elapsed","填入有效的阶段时长与终温后显示曲线。":"Enter stage times and targets to preview the curve.","放弃未保存的修改并返回？":"Discard unsaved changes?","备份格式无效":"Invalid backup.","恢复将覆盖当前全部档案，继续？":"Replace all records with this backup?","保存失败，存储空间可能不足":"Save failed. Check available storage.","编号格式不正确、已存在或为保留编号":"Invalid, duplicate or reserved ID.","请选择泥料、烧制批次和釉料":"Select clay, firing and glaze.","请填写每段时长（正整数分钟）和温度":"Enter positive whole minutes and a temperature for each stage."};
+.search:focus-within{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}.search input:focus,.search input:focus-visible{outline:none;box-shadow:none;appearance:none}nav{inset:auto 16px max(14px,env(safe-area-inset-bottom));margin:auto;max-width:490px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;box-shadow:0 5px 18px #1616201a}nav button[aria-current=page] .navicon{background:none;color:inherit}nav button{font-weight:300;font-size:clamp(10px,2.9vw,12px)}nav button[aria-current=page]{font-weight:400}main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}.entry{min-height:30vh;min-height:30svh;border-radius:26px;padding:clamp(18px,5vw,28px);grid-template-rows:1fr auto;align-items:start}.record-info{gap:14px}.record-title{font-size:clamp(26px,7.5vw,36px);line-height:1.1}.record-top{font-size:14px}.record-foot{padding-top:14px}.record-foot .round-end{background:#292b2d;color:white;width:36px;height:36px}.tag{border-radius:99px;font-size:14px;overflow-wrap:anywhere;max-width:80%}.language{margin-bottom:14px}.list-heading{flex-wrap:wrap}html:lang(en){--type:ABCDisplay,-apple-system,BlinkMacSystemFont,"Roboto","Helvetica Neue",Arial,sans-serif;font-family:var(--type);font-weight:300}html:lang(en) h1{font-size:clamp(34px,10vw,48px);font-weight:400}html:lang(en) .record-title{font-weight:400;letter-spacing:-.04em}html:lang(en) .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}html:lang(en) .swatches button{font-size:12px}html:lang(en) .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+/* Archive controls and collection sheets */
+
+main{padding-top:clamp(18px,4vw,34px)}
+.heading{margin-bottom:18px}
+
+.search,.filter-open{border-radius:24px;border-color:transparent}
+.search:focus-within{box-shadow:0 0 0 2px var(--focus)}
+.list-heading{margin-top:14px;min-height:44px}
+.entry{padding:18px 20px;gap:12px}
+.record-title{font-size:clamp(24px,6vw,32px);letter-spacing:-.02em}
+.record-info{gap:7px}
+.record-foot{padding-top:10px}
+nav{padding:5px;border-radius:36px}
+nav button[aria-current=page]{background:var(--active);color:var(--dock);border-radius:30px}
+.start-line{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:14px}
+.start-line b{font-weight:500;font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:4px;margin-bottom:20px}
+.steps i{height:5px;border-radius:5px;flex:1;background:var(--line)}
+.steps .ready{background:#4558c8}
+.guide{min-height:30vh;min-height:30svh;border-radius:24px;padding:16px 20px}
+.guide .record-top,.guide .record-title{display:block}
+.guide .record-top{font-size:12px;margin-bottom:10px}
+.guide small{display:block;margin-top:6px;font-size:14px}
+.guide-symbol{border-radius:50%;width:46px;height:46px;border:0;background:#ffffff80}
+.guide.next .guide-symbol{background:#292b2d;color:white}
+.start-action{width:100%;min-height:52px;border-radius:28px;margin-top:16px;background:var(--action);color:var(--on-action);border:0}
+html{scroll-padding-bottom:120px}
+@media(hover:hover){.entry:hover,.guide:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){button:hover,button:active{transform:none!important;transition:none!important}}
+
+/* Reserve the scrollbar lane even on short views. */
+html{overflow-y:scroll}
+@supports(scrollbar-gutter:stable){html{overflow-y:auto;scrollbar-gutter:stable}}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:58px}
+nav button,nav button[aria-current=page]{
+  width:100%;max-width:none;height:58px;font-weight:400;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:27px 16px;
+  line-height:16px;white-space:nowrap;border-radius:30px;
+  transition:background-color .14s,color .14s
+}
+nav button:focus-visible{outline-offset:-3px}
+nav button:active:not(:disabled){transform:none}
+@media(prefers-reduced-motion:reduce){nav button,nav button[aria-current=page]{transition:none}}
+.guide small,.record-top{color:inherit;opacity:1}
+.guide-symbol{border-radius:50%}
+
+/* Shared collection grid; 30% of the stable viewport, with room for wrapping. */
+.entry,.guide{padding:clamp(18px,5.5vw,28px);grid-template-rows:1fr auto;align-items:start;gap:14px}
+.guide .record-top{font-size:14px;margin:0 0 14px}
+.guide .record-title{font-size:clamp(28px,8vw,36px)}
+.guide small{margin:0}
+.guide .guide-symbol,.entry>.round-end{
+  width:clamp(56px,17vw,80px);height:auto;aspect-ratio:1;
+  border:0;border-radius:23%;background:transparent;color:#292b2d
+}
+.guide.next .guide-symbol{background:#292b2d;color:#eff0f6}
+.guide .guide-symbol svg,.entry>.round-end svg{width:64%;height:64%;stroke-width:1.05}
+nav .navicon svg{width:24px;height:24px}
+.record-foot .round-end svg,.data-action>svg:last-child,.back svg{width:20px;height:20px}
+
+
+.search{background:var(--field)}
+.tile-card{color:var(--tile-ink);align-items:start}
+[data-dark=true] .tile-card.pending{background:#383b43;color:#eff0f6}
+[data-dark=true] .pending .specimen:after{background:#383b43}
+.tile-card .record-info{gap:7px;align-content:start}
+.tile-card .record-title{font-size:clamp(21px,6.4vw,32px);letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile-card .materials,.tile-card .firing{overflow-wrap:anywhere;line-height:1.4}
+.tile-card .materials{font-size:16px;margin-top:5px}
+.tile-bottom{grid-column:1/-1;display:grid;gap:5px;min-width:0}
+.tile-card .firing,.tile-detail{font-size:14px;overflow-wrap:anywhere}
+.tile-bottom .record-foot:not(:first-child){margin-top:7px}
+.tile-card .record-foot{border:0;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.tile-tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.tile-tags .tag{max-width:100%;border:1.05px solid currentColor;background:transparent;padding:5px 11px;font-size:14px;line-height:1.4}
+
+.settings .setting-row,.settings .data-action{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;background:var(--field);border:0;border-radius:32px;padding:6px clamp(16px,5vw,24px);font-size:16px;margin:0}
+.settings select{margin:0;min-width:0;width:auto;max-width:60%;border:none;background-color:transparent;padding:4px;text-align:right;color:var(--ink)}
+.settings .data-group{display:grid;gap:10px;padding:0;border:0;background:transparent}
+.settings .data-action{padding-block:12px}
+.settings .data-action small{font-size:12px;margin:2px 0 0;color:var(--muted)}
+#barHint{display:block;margin:6px 16px 14px;color:var(--muted)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-block;width:44px;height:26px;min-height:26px;flex:0 0 44px;padding:3px;margin:0;border:0;border-radius:20px;background:#c6c8cd;cursor:pointer;transition:background-color .16s}
+input[type=checkbox]:before{content:'';display:block;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 2px #0002;transition:transform .16s}
+input[type=checkbox]:checked{background:#4558c8}
+input[type=checkbox]:checked:before{transform:translateX(18px)}
+@media(prefers-reduced-motion:reduce){input[type=checkbox],input[type=checkbox]:before{transition:none}}
+@media(forced-colors:active){input[type=checkbox]{appearance:auto}input[type=checkbox]:before{display:none}}
+
+/* Controls share one ink/paper pair in both themes. */
+:root{--selection:#000;--control:#292b2d;--inverse:#fff}
+[data-dark=true]{--selection:#EFF0F6;--control:#fff;--inverse:#292b2d}
+html h1,html h2,html h3,html legend,html .record-title,html:lang(en) h1,html:lang(en) .record-title{font-weight:450}
+.new-record,.back{background:var(--control);color:var(--inverse);border-radius:50%;display:grid;place-items:center}
+.back{padding:0;width:44px;height:44px;margin-bottom:16px}
+.back svg{width:26px;height:26px}
+.filter-open,.filter-open[aria-expanded=true]{border:none;background:none;color:var(--control);min-height:46px}
+.filter-open[aria-expanded=true] svg{stroke-width:2}
+.entry[aria-pressed=true]:focus-visible{outline:none}
+
+.facets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;gap:10px;margin-top:6px;min-height:46px;padding:10px 16px;background:var(--field);color:var(--ink);border:0;border-radius:24px;text-align:left}
+.pick span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pick svg{width:16px;height:16px;flex:none}
+.pick[aria-expanded=true] svg{transform:rotate(180deg)}
+.settings .setting-row{cursor:pointer}
+.settings .setting-row .pick{margin:0;width:auto;max-width:65%;padding:0;background:transparent}
+.pick:focus,.popup button:focus,.setting-row input:focus{outline:none}
+html.keyboard .pick:focus-visible,html.keyboard .setting-row input:focus-visible,html.keyboard .popup button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.popup{position:fixed;box-sizing:border-box;padding:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 35px #10162120;overscroll-behavior:contain;overflow:auto;max-width:calc(100vw - 24px)}
+.popup::backdrop{background:#12161b35}
+.popup.menu{margin:0;inset:auto}
+.popup.menu::backdrop{background:transparent}
+.popup.menu button,.hints button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border:0;border-radius:20px;background:none;padding:10px 15px;text-align:left;overflow-wrap:anywhere;color:var(--ink)}
+.popup.menu button[aria-checked=true]{background:var(--field)}
+.popup.menu button[aria-checked=true]:after{content:'';display:block;width:6px;height:12px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+.hints{padding:5px;border-radius:22px;box-shadow:0 6px 20px #1016210d}
+@media(hover:hover){.popup.menu button:hover,.hints button:hover{background:var(--field)}}
+.popup.notice{width:min(360px,90vw);padding:22px}
+.notice p{font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+.notice .actions{margin:20px 0 0}
+.notice button{flex:1;border-radius:24px;border:0;background:var(--field)}
+.notice button.primary{color:var(--inverse);background:var(--control)}
+html:has(dialog[open]){overflow:hidden}
+
+/* Approximate a half weight step for CJK fonts without a variable axis. */
+html:lang(zh) :is(h1,h2,h3,legend,.record-title){font-weight:450;-webkit-text-stroke:.012em currentColor}
+html:lang(zh) .tile-card .record-title{-webkit-text-stroke:0}
+/* At low pixel density browsers snap fractional borders to a whole pixel. */
+@media(max-resolution:2dppx){
+ .tile-tags .tag{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 5%,transparent)}
+}
+
+.heading p:empty{min-height:1.48em}
+.settings .section-title:first-child{margin-top:0}
+.settings .setting-row+.setting-row{margin-top:10px}
+.atmosphere{min-height:54px;gap:10px;border-radius:27px;background:var(--field);padding:8px 15px}
+.atmosphere .kiln-state{margin-left:auto;font-size:14px;color:var(--muted)}
+@media(max-width:350px){.atmosphere{padding-inline:10px;gap:6px}}
+.about-tile{display:flex;align-items:center;gap:14px}.about-tile img{flex:none;border-radius:29%;box-shadow:none}.about-tile p{line-height:1.65}
+input[type=text],input[type=number],input[type=datetime-local],textarea,#key,#curveName{padding-inline:16px}
+textarea{padding-block:13px}
+.stage input{padding-inline:10px}
+.stage button{padding:0;width:44px}
+#curves,.attachments{display:grid;gap:10px}
+#curves:not(:empty){margin:10px 0 16px}
+.curve-row,.curve-actions,.photo-buttons{display:flex;gap:8px;align-items:center}
+.curve-row button:first-child{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;background:var(--field);border:0}
+.curve-row button:last-child{flex:none;width:44px;padding:0}
+.curve-actions,.photo-buttons{flex-wrap:wrap;margin-top:10px}
+.curve-actions button,.photo-buttons button{flex:1;min-width:92px;font-size:14px;padding-inline:8px}
+.curve-actions button:last-child,.photo-buttons button:first-child{background:var(--control);color:var(--inverse);border:none}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo-grid:empty,#photoStatus:empty{display:none}
+.photo-grid>div{position:relative}
+.photo-grid button:first-child{display:block;padding:0;border:none;overflow:hidden;width:100%;aspect-ratio:1}
+.photo-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-grid button+button{position:absolute;right:4px;top:4px;width:44px;padding:0;background:#292b2ddd;color:#fff;border:0;font-size:22px}
+.photo-view{width:min(640px,94vw);padding:12px;text-align:center}
+.photo-view img,.photo-view video{width:100%;max-height:70vh;object-fit:contain;border-radius:16px;display:block;margin-bottom:10px}
+.photo-view button{margin:0 4px;min-width:90px}
+.facets label:last-child{grid-column:1/-1}
+</style></head><body><main id="main"></main><nav id="nav" aria-label="应用导航"></nav><script>
+const words={"釉料色调":"Glaze tone","应用预设":"Apply preset","预设名称":"Preset name","另存为预设":"Save as preset","保存预设":"Save preset","删除预设":"Delete preset","替换当前升温曲线？":"Replace the current firing curve?","删除此预设？已保存的烧制记录不会改变。":"Delete this preset? Saved firings will not change.","请先填写完整的升温阶段。":"Complete the firing stages first.","覆盖同名预设？":"Replace the existing preset?","从图库添加":"Add photos","试片照片":"Tile photo","移除照片":"Remove photo","拍照":"Take photo","关闭":"Close","正在处理照片…":"Processing photos…","部分照片无法读取，请换用 JPEG 或 PNG。":"Some photos failed. Try JPEG or PNG.","部分照片读取失败":"Some photos could not be read.","照片保存失败，请检查本机存储空间。":"Could not save photos. Check storage.","未能打开相机，请检查权限或从图库添加。":"Check camera permissions or add from gallery.","照片读取失败，未导出备份。":"Photo read failed. No backup exported.","流动性":"Fluidity","无":"None","弱":"Weak","中":"Medium","强":"Strong","窑炉":"Kiln","烧制氛围":"Firing atmosphere","氧化":"Oxidation","还原":"Reduction","搜索编号、泥料或釉料":"Search ID, clay or glaze","不施釉":"Unglazed","试片":"Tiles","泥料":"Clay","釉料":"Glazes","烧制":"Firings","设置":"Settings","我的试片":"My test tiles","泥料库":"Clay library","釉料库":"Glaze library","烧制记录":"Firing log","应用导航":"Navigation","创建试片":"Create tiles","新增档案":"New record","搜索名称或编号":"Search by name or ID","筛选与排序":"Filter & sort","全部试片":"All tiles","全部档案":"All records","全部":"All","排序":"Sort by","创建时间 ↓":"Newest first","创建时间 ↑":"Oldest first","编号 A–Z":"ID A–Z","编号 Z–A":"ID Z–A","管理":"Manage","已记录":"Recorded","待记录":"Not recorded","删除":"Delete","完成":"Done","材料与窑次已齐备，可以创建第一块试片。":"Tap + to create your first tile.","建档前，先准备泥料、釉料和烧制记录。":"Start with a clay body, a glaze and a firing.","没有匹配的档案":"No matches","还没有档案":"No records yet","试试其他关键词或筛选条件。":"Try another search or filter.","点右上角的加号，建立第一条记录。":"Tap + to add your first record.","返回档案":"Back to records","编辑实验记录":"Edit record","新建记录":"New record","编号":"ID","名称":"Name","品牌":"Brand","类型":"Type","泥料批号":"Clay batch","泥胎颜色":"Clay body tone","烧成特性":"Firing characteristics","色调":"Hue","配方及比例":"Recipe and proportions","釉浆比重":"Specific gravity","烧制日期与时间":"Firing date and time","素烧温度":"Bisque temperature","釉烧温度":"Glaze temperature","保温时间":"Hold time","升温曲线":"Firing curve","冷却方式":"Cooling method","测温锥结果":"Witness cone result","光泽":"Sheen","遮盖力":"Opacity","表面质感":"Texture","缺陷":"Defects","施釉":"Glaze application","方式":"Method","厚度":"Thickness","窑内位置":"Kiln position","备注":"Notes","保存记录":"Save record","取消":"Cancel","返回试片":"Back to tiles","批量建档":"Create tiles","同一泥料、同一窑次，多种釉料":"One clay body and firing, multiple glazes","01　固定实验条件":"01　Test conditions","02　选择釉料":"02　Choose glazes","烧制批次":"Firing batch","请先新增泥料":"Add a clay body first","请先新增烧制记录":"Add a firing first","请选择釉料":"Select a glaze","W00 · 不施釉对照":"W00 · Unglazed control","添加另一种釉料":"Add another glaze","附加釉料":"Additional glaze","生成试片档案":"Create tile records","已有的试片编号会自动跳过，不覆盖历史记录。":"Existing IDs will be skipped.","语言":"Language","外观":"Appearance","显示模式 · 状态栏":"Theme and status bar","沉浸式状态栏":"Blend status bar","让状态栏与页面同色，时间和通知仍然可见。":"Match the page background while keeping notifications visible.","显示模式":"Theme","跟随系统":"System default","浅色":"Light","深色":"Dark","中性":"Medium","数据管理":"Storage","卸载应用可能丢失记录。建议在应用升级或更换手机前导出 JSON 备份。":"Export a JSON backup before uninstalling, upgrading or switching phones.","备份与导出":"Backup and export","JSON 备份":"JSON backup","导出全部试片和关联档案":"Export all tiles and linked records","恢复备份":"Restore backup","导入 JSON，确认后覆盖当前记录":"Import JSON and confirm replacement","CSV 导出":"Export CSV","导出试片效果记录，便于表格分析":"Export observations for spreadsheets","关于试片":"About","Glaze Archive · 0.3.2 · 独属于陶瓷艺术家的离线试片档案管理APP":"Glaze Archive · 0.3.2 · An offline test tile archive app for ceramic artists","请选择":"Select…","白":"White","灰":"Grey","黑":"Black","红":"Red","橙":"Orange","黄":"Yellow","绿":"Green","青":"Teal","蓝":"Blue","紫":"Purple","棕":"Brown","未选择":"None selected","无光":"Matte","蜡光":"Waxy","丝光":"Satin","柔光":"Soft sheen","亮光":"Glossy","上层":"Upper","中层":"Middle","下层":"Lower","浸釉":"Dipping","淋釉":"Pouring","刷釉":"Brushing","喷釉":"Spraying","请选择方式":"Select a method","按顺序配置每段时长和终点温度":"Set each duration and target temperature.","＋ 添加阶段":"+ Add stage","时长（分）":"Time (min)","终温（℃）":"Target (°C)","删除阶段":"Remove stage","累计时间与温度曲线":"Firing curve","温度 · ℃":"Temp · °C","累计时间 · 小时":"Elapsed time · h","累计时间 · 分":"Elapsed time · min","阶段":"Stage","终温":"Target","时长":"Duration","累计":"Elapsed","填入有效的阶段时长与终温后显示曲线。":"Enter stage times and targets to preview the curve.","放弃未保存的修改并返回？":"Discard unsaved changes?","备份格式无效":"Invalid backup.","恢复将覆盖当前全部档案，继续？":"Replace all records with this backup?","保存失败，存储空间可能不足":"Save failed. Check available storage.","编号格式不正确、已存在或为保留编号":"Invalid, duplicate or reserved ID.","请选择泥料、烧制批次和釉料":"Select clay, firing and glaze.","请填写每段时长（正整数分钟）和温度":"Enter positive whole minutes and a temperature for each stage."};
 let english=localStorage.getItem('archive-lang')==='en';
 function tr(s){if(!english)return s;let x=s.trim();if(Object.hasOwn(words,x))return s.replace(x,words[x]);return s.replace(/^(\d+) 条(档案)?$/,'$1 records').replace(/^已选 (\d+) 项$/,'Selected: $1').replace(/^已选择 (\d+) 种釉料$/,'Glazes: $1').replace(/^例如 /,'e.g. ').replace(/^原记录：/,'Saved: ').replace(/^(\d+) 层$/,'$1 coats').replace(/^(\d+) 分$/,'$1 min').replace(/^新增 (\d+) 块，已有编号自动跳过$/,'Created: $1. Existing IDs skipped.').replace(/^删除试片 (.+)？此操作不可撤销。$/,'Delete $1? This cannot be undone.').replace(/^删除所选 (\d+) 条试片？此操作不可撤销。$/,'Delete $1 tiles? This cannot be undone.')}
 function localize(root){if(!english||!root)return;if(root.nodeType===3){if(root.parentElement&&!root.parentElement.closest('textarea,.hints,.entry .record-title,.record-top,.tag,script,style')){let v=tr(root.data);if(v!==root.data)root.data=v}return}if(root.nodeType!==1)return;for(let a of ['aria-label','title','placeholder'])if(root.hasAttribute(a))root.setAttribute(a,tr(root.getAttribute(a)));for(let n of root.childNodes)localize(n)}
 function language(code){english=code==='en';localStorage.setItem('archive-lang',english?'en':'zh');render()}
 function applyLanguage(){document.documentElement.lang=english?'en':'zh-CN';document.title=english?'Glaze Archive':'试片 · Glaze Archive';$('nav').setAttribute?.('aria-label',tr('应用导航'));window.Native?.language?.(english)}
 if(typeof MutationObserver!=='undefined'){new MutationObserver(events=>{if(english)for(let e of events)for(let n of e.addedNodes)localize(n)}).observe(document.body,{childList:true,subtree:true})}
-const notifyUser=s=>window.alert(tr(s)),askUser=s=>confirm(tr(s));
+// Keep native select values and change handlers, but use one themed menu.
+let popup=null
+function dismiss(){
+ if(!popup)return
+ const d=popup;popup=null
+ d.close();d.remove()
+}
+function dialog(kind,label){
+ dismiss()
+ const d=document.createElement('dialog')
+ d.className='popup '+kind
+ d.setAttribute('aria-label',label)
+ d.oncancel=e=>{e.preventDefault();dismiss()}
+ d.onclick=e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()
+ }
+ document.body.append(d);popup=d
+ return d
+}
+function notice(message,accept){
+ const d=dialog('notice',tr(message))
+ const p=document.createElement('p'),actions=document.createElement('div')
+ p.textContent=tr(message);actions.className='actions'
+ function action(title,primary,fn){
+  const b=document.createElement('button')
+  b.textContent=title;if(primary)b.className='primary'
+  b.onclick=()=>{dismiss();fn?.()}
+  actions.append(b)
+ }
+ if(accept)action(tr('取消'),false)
+ action(english?'OK':'确定',true,accept)
+ d.append(p,actions);d.showModal()
+}
+function notifyUser(s){notice(s)}
+function askUser(s,yes){notice(s,yes)}
+function openMenu(select,trigger,label,sync){
+ const anchor=trigger.closest('.setting-row')||trigger
+ const d=dialog('menu',label)
+ const buttons=Array.from(select.options,(option,i)=>{
+  const b=document.createElement('button')
+  b.type='button';b.textContent=tr(option.text);b.disabled=option.disabled;b.hidden=option.hidden
+  b.setAttribute('role','radio')
+  b.setAttribute('aria-checked',i===select.selectedIndex?'true':'false')
+  b.onclick=()=>{
+   const changed=select.selectedIndex!==i
+   dismiss();select.selectedIndex=i;sync()
+   if(changed)select.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+  d.append(b);return b
+ })
+ const group=document.createElement('div')
+ group.setAttribute('role','radiogroup');group.setAttribute('aria-label',label)
+ group.append(...buttons);d.append(group)
+ const enabled=buttons.filter(b=>!b.disabled)
+ if(!enabled.length){d.remove();popup=null;return}
+ const selected=enabled.includes(buttons[select.selectedIndex])?buttons[select.selectedIndex]:enabled[0]
+ selected.autofocus=true
+ trigger.setAttribute('aria-expanded','true')
+ d.onclose=()=>trigger.setAttribute('aria-expanded','false')
+ d.onkeydown=e=>{
+  const i=enabled.indexOf(document.activeElement)
+  const index={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:enabled.length-1}[e.key]
+  if(typeof index==='number'){e.preventDefault();enabled[(index+enabled.length)%enabled.length].focus()}
+ }
+ const r=anchor.getBoundingClientRect()
+ const below=innerHeight-r.bottom-16,above=r.top-16
+ const up=below<Math.min(300,enabled.length*44+14)&&above>below
+ d.style.width=r.width+'px';d.style.left=r.left+'px'
+ d.style.maxHeight=Math.max(60,Math.min(344,up?above:below))+'px'
+ if(up)d.style.bottom=(innerHeight-r.top+6)+'px'
+ else d.style.top=(r.bottom+6)+'px'
+ d.showModal()
+ d.scrollTop=selected.offsetTop-(d.clientHeight-selected.offsetHeight)/2
+}
+function enhanceSelect(s){
+ if(s.previousElementSibling?.classList.contains('pick'))return
+ const b=document.createElement('button')
+ const label=tr(s.closest('label')?.firstChild?.textContent.trim()||'')
+ b.type='button';b.className='pick'
+ b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false')
+ b.innerHTML='<span></span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 7 6 6 6-6"/></svg>'
+ function sync(){
+  const text=tr(s.options[s.selectedIndex]?.text||'请选择')
+  b.firstChild.textContent=text;b.setAttribute('aria-label',label+' '+text)
+ }
+ b.onclick=()=>openMenu(s,b,label,sync)
+ b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();b.click()}}
+ s.addEventListener('change',sync);s.before(b);s.hidden=true;sync()
+}
+if(typeof MutationObserver!=='undefined'){
+ new MutationObserver(()=>{
+   for(const s of document.querySelectorAll('#main select'))enhanceSelect(s)
+ }).observe(document.getElementById('main'),{childList:true,subtree:true})
+ document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard'),true)
+ document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'),true)
+ window.addEventListener('resize',()=>{if(popup?.classList.contains('menu'))dismiss()})
+}
 
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db;try{db=JSON.parse(localStorage.getItem('glaze-v1'))}catch(e){}db=db||{mud:{},glaze:{},fire:{},tiles:{}};let page='tiles',editing=false;const view={mud:'',glaze:'',fire:'',sort:'new'};const names={tiles:'试片',batch:'批量建档',mud:'泥料库',glaze:'釉料库',fire:'烧制记录',backup:'设置'};const fields={mud:['名称','品牌','类型','泥料批号','泥胎颜色','烧成特性'],glaze:['名称','色调','品牌','配方及比例','釉浆比重'],fire:['日期','素烧温度','釉烧温度','保温时间','升温曲线','冷却方式','测温锥结果'],tiles:['名称','色调','光泽','遮盖力','表面质感','缺陷','施釉方式及厚度','窑内位置','备注']};function commit(next){try{localStorage.setItem('glaze-v1',JSON.stringify(next));db=next;return true}catch(e){notifyUser('保存失败，存储空间可能不足');return false}}function change(fn){let n=JSON.parse(JSON.stringify(db));fn(n);return commit(n)}function go(p){selection.clear();managing=false;page=p;render();window.scrollTo(0,0)}const paths={
-tiles:'<rect x="6.5" y="3" width="13.5" height="16" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9M10 8h6m-6 4h4"/>',
-mud:'<path d="m3 8 8-4a2 2 0 0 1 2 0l8 4-9 4.5L3 8Zm0 5 9 4.5 9-4.5M3 17.5 12 22l9-4.5"/>',
-glaze:'<path d="M12 2.8s-6.6 7.7-6.6 12.1a6.6 6.6 0 1 0 13.2 0C18.6 10.5 12 2.8 12 2.8Z"/><path d="M9 15.2a3.1 3.1 0 0 0 3.1 3"/>',
-fire:'<rect x="3.5" y="4.5" width="17" height="15.5" rx="3"/><path d="M4 9h16M7.5 7h.1M10 7h.1M7 17l3-4 3 2 3-3"/>',
-backup:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9h3m3 0h4M7 15h6m3 0h1"/><circle cx="11.5" cy="9" r="1.7"/><circle cx="14.5" cy="15" r="1.7"/>',
-plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.5 15.5 4.1 4.1"/>',filter:'<path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
-right:'<path d="M5 12h13m-5-5 5 5-5 5"/>',back:'<path d="M19 12H6m5-5-5 5 5 5"/>',download:'<path d="M12 3v11m-4-4 4 4 4-4M4 16v3q0 2 2 2h12q2 0 2-2v-3"/>',upload:'<path d="M12 15V4m-4 4 4-4 4 4M4 16v3q0 2 2 2h12q2 0 2-2v-3"/>',table:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/>'};
-const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+paths[n]+'</svg>';
+
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db;try{db=JSON.parse(localStorage.getItem('glaze-v1'))}catch(e){}db=db||{mud:{},glaze:{},fire:{},tiles:{}};function normalizeGloss(data){
+  for(const row of Object.values(data.tiles||{})){
+    if(row?.光泽==='腊光')row.光泽='蜡光'
+  }
+  return data
+}
+normalizeGloss(db);let page='tiles',editing=false;const view={mud:'',glaze:'',fire:'',tone:'',sort:'new'};const names={tiles:'试片',batch:'批量建档',mud:'泥料库',glaze:'釉料库',fire:'烧制记录',backup:'设置'};const fields={mud:['名称','品牌','类型','泥料批号','泥胎颜色','烧成特性'],glaze:['名称','色调','流动性','品牌','配方及比例','釉浆比重'],fire:['日期','窑炉','烧制氛围','素烧温度','釉烧温度','保温时间','升温曲线','冷却方式','测温锥结果'],tiles:['色调','光泽','流动性','遮盖力','表面质感','缺陷','施釉方式及厚度','窑内位置','备注']};function commit(next){try{localStorage.setItem('glaze-v1',JSON.stringify(next));db=next;return true}catch(e){notifyUser('保存失败，存储空间可能不足');return false}}function change(fn){let n=JSON.parse(JSON.stringify(db));fn(n);return commit(n)}function go(p){selection.clear();managing=false;page=p;render();window.scrollTo(0,0)}const paths={
+tiles:'<rect x="5" y="2.5" width="14" height="19" rx="2.6"/><circle cx="12" cy="6.6" r="1.45"/><path d="M5 13q3.5-3 7 0t7 0"/>',
+mud:'<path d="M2.5 8.5q0-1 .9-1.4l6.8-3.4q.9-.45 1.9-.1l8.4 3q1 .35 1 1.4v7.4q0 1-.9 1.5l-6.8 3.4q-.9.45-1.9.1l-8.4-3q-1-.35-1-1.4ZM3 8l9 3.2q.9.3 1.8-.1L21 7.5M13 11.5v9M2.5 12l9.5 3.4q.9.3 1.8-.1l7.7-3.8"/>',
+glaze:'<path d="M12 2.3C10 5.4 4.6 10.7 4.6 14.3a7.4 7.4 0 1 0 14.8 0C19.4 10.7 14 5.4 12 2.3Z"/><path d="M4.7 14.3q3.6-3.1 7.3 0t7.3 0"/>',
+fire:'<path d="M3 20V12a9 9 0 0 1 18 0v8H3Z"/><path d="M12 20a4.6 4.6 0 0 1-4.5-4.7c0-2.6 3.6-4.4 3.6-7.7 2.4 1.4 3.2 3.8 2.8 6.1l2.1-1.6c2 4-.4 7.9-4 7.9Z"/>',
+backup:'<circle cx="12" cy="12" r="3"/><path d="M10 4a2 2 0 0 1 4 0q.4 2.1 2.2 1a2 2 0 0 1 2.8 2.8q-1.1 1.8 1 2.2a2 2 0 0 1 0 4q-2.1.4-1 2.2a2 2 0 0 1-2.8 2.8q-1.8-1.1-2.2 1a2 2 0 0 1-4 0q-.4-2.1-2.2-1A2 2 0 0 1 5 16.2q1.1-1.8-1-2.2a2 2 0 0 1 0-4q2.1-.4 1-2.2A2 2 0 0 1 7.8 5Q9.6 6.1 10 4Z"/>',
+plus:'<path d="M12 4v16M4 12h16"/>',
+search:'<circle cx="10.4" cy="10.4" r="7.5"/><path d="m15.7 15.7 5.4 5.4"/>',
+filter:'<path d="M7 3v3m0 6v9M17 3v9m0 6v3"/><circle cx="7" cy="9" r="3"/><circle cx="17" cy="15" r="3"/>',
+right:'<path d="M3.5 12h17m-6-6 6 6-6 6"/>',
+back:'<path d="M20.5 12h-17m6-6-6 6 6 6"/>',
+download:'<path d="M12 2.5v13m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/>',
+upload:'<path d="M12 15.5v-13m-5 5 5-5 5 5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/>',
+table:'<rect x="2.5" y="3.5" width="19" height="17" rx="2.8"/><path d="M2.5 9h19M9 9v11.5M2.5 14.8h19"/>'};
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">'+paths[n]+'</svg>';
 const header=(en,title,desc)=>'<div class="heading"><div><h1>'+title+'</h1><p class="muted">'+desc+'</p></div></div>';
-const sheetColors={tiles:'var(--purple)',mud:'var(--apricot)',glaze:'var(--purple)',fire:'var(--flax)'};
-function guide(){const ready=['mud','glaze','fire'].filter(k=>Object.keys(db[k]).length).length;return '<p class="intro">'+(ready===3?'材料与窑次已齐备，可以创建第一块试片。':'建档前，先准备泥料、釉料和烧制记录。')+'</p><div class="collection-stack">'+['mud','glaze','fire'].map((k,i)=>'<button class="guide" style="--card:'+sheetColors[k]+'" onclick="go(\''+k+'\')"><span><span class="record-top">0'+(i+1)+' / 03</span><span class="record-title">'+names[k]+'</span><br><small>'+Object.keys(db[k]).length+' 条档案</small></span><span class="guide-symbol">'+icon(k)+'</span></button>').join('')+'</div>'}
+const sheetColors={tiles:'var(--purple)',mud:'var(--flax)',glaze:'var(--purple)',fire:'var(--salmon)'};
+
+function guide(){
+  const keys=['mud','glaze','fire'],count=k=>Object.keys(db[k]).length
+  const next=keys.find(k=>!count(k)), ready=keys.filter(count).length
+  const label=next?(english?'Add '+({mud:'clay',glaze:'a glaze',fire:'a firing'})[next]:'新增'+names[next].replace('库','')):tr('创建试片')
+  const act=next?"go('"+next+"');edit()":"go('batch')"
+  const cards=keys.map((k,i)=>{
+    const n=count(k)
+    return '<button class="guide '+(next===k?'next':'')+'" style="--card:'+sheetColors[k]+'" onclick="go(&quot;'+k+'&quot;)"><span><span class="record-top">0'+(i+1)+'</span><span class="record-title">'+tr(names[k])+'</span></span><span class="guide-symbol">'+icon(k)+'</span><span class="record-foot"><small>'+(n?(english?n+(n===1?' record':' records'):n+' 条档案'):(english?'Not added':'尚未添加'))+'</small><span class="round-end">'+icon('right')+'</span></span></button>'
+  }).join('')
+  return '<div class="heading"><h1>'+tr('我的试片')+'</h1></div><div class="start-line"><span>'+(english?'Prepare your first tile':'首块试片建档准备')+'</span><b>'+ready+' / 3</b></div><div class="steps" aria-hidden="true">'+keys.map(k=>'<i class="'+(count(k)?'ready':'')+'"></i>').join('')+'</div><div class="collection-stack">'+cards+'</div><button class="start-action" onclick="'+act+'">'+label+'</button>'
+}
 function toggleFilters(btn){const p=document.querySelector('.filterbox');p.hidden=!p.hidden;btn.setAttribute('aria-expanded',String(!p.hidden))}
-function render(){applyLanguage();editing=false;let tabs={tiles:'试片',mud:'泥料',glaze:'釉料',fire:'烧制',backup:'设置'};$('nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button ${(page===k||(page==='batch'&&k==='tiles'))?'aria-current="page"':''} onclick="go('${k}')"><span class="navicon">${icon(k)}</span><span>${v}</span></button>`).join('');if(page==='batch')return batch();if(page==='backup')return backup();
-const tile=page==='tiles',title=tile?'我的试片':names[page],hint=tile?'创建试片':'新增档案',act=tile?"go('batch')":"edit()",filtered=['mud','glaze','fire'].some(k=>view[k]);
-$('main').innerHTML=`<div class="heading"><h1>${title}</h1><button class="new-record" aria-label="${hint}" title="${hint}" onclick="${act}">${icon('plus')}</button></div><div class="searchbar"><label class="search">${icon('search')}<input id="q" type="search" placeholder="搜索名称或编号" aria-label="搜索名称或编号" oninput="filter()"></label>${tile?'<button class="filter-open" aria-label="筛选与排序" aria-controls="filter-panel" aria-expanded="'+filtered+'" onclick="toggleFilters(this)">'+icon('filter')+'</button>':''}</div>${tile?facets().replace('<details class="filterbox">','<details open id="filter-panel" class="filterbox" '+(filtered?'':'hidden')+'>'):''}<div class="list-heading"><h2>${tile?'全部试片':'全部档案'}</h2><span class="counter" id="resultCount"></span>${tile?'<div id="tools"></div>':''}</div><div id="items"></div>`;filter()}
-function filter(){let q=$('q').value.trim().toLowerCase(),tile=page==='tiles';let results=Object.entries(db[page]).filter(([k,v])=>(k+JSON.stringify(v)).toLowerCase().includes(q)).filter(([k])=>!tile||matchesFacet(k)).sort(tile?tileOrder:([a],[b])=>a.localeCompare(b));$('resultCount').textContent=results.length+' 条';$('items').innerHTML=results.map(([k,v])=>{let old=recordView(page,v),done=Object.entries(v).some(([key,x])=>key!=='createdAt'&&String(x??'').trim());let title=v.名称||(page==='fire'&&v.日期)||k,info=tile?[v.色调,v.光泽].filter(Boolean).map(x=>tr(String(x))).join(' · '):page==='fire'?[v.釉烧温度,v.保温时间].filter(Boolean).join(' · '):[old.品牌,old.类型].filter(Boolean).join(' · ');
-let parts=k.split('-'),meta=tile?[parts[0],parts[1],parts[2]].filter(Boolean).join(' / '):names[page];return `<button class="entry" style="--card:${tile?(done?'var(--flax)':'var(--purple)'):sheetColors[page]}" data-key="${esc(k)}" onclick="openEntry(this)"><span class="record-info"><span class="record-top">${esc(title===k?(tile?meta:tr(meta)):k)}</span><span class="record-title">${esc(title)}</span></span>${tile?cover(k,v):'<span class="round-end">'+icon(page)+'</span>'}<span class="record-foot"><span class="tag">${esc(info||tr(done?'已记录':'待记录'))}</span><span class="round-end">${icon('right')}</span></span></button>`}).join('')||(tile&&!Object.keys(db.tiles).length&&!q?guide():`<div class="empty">${icon(page)}<h3>${Object.keys(db[page]).length?'没有匹配的档案':'还没有档案'}</h3><p>${Object.keys(db[page]).length?'试试其他关键词或筛选条件。':'点右上角的加号，建立第一条记录。'}</p></div>`);if(tile)paintSelection()}
-function edit(key){editing=true;let old=recordView(page,db[page][key]||{}),prefix={mud:'M',glaze:'K',fire:'F'}[page];$('main').innerHTML=`<button class="back" onclick="render()">${icon('back')} 返回档案</button>`+header('RECORD',key?esc(key):'新增档案',key?'编辑实验记录':tr(names[page])+' · '+tr('新建记录'))+`<div class="form-sheet form-fields">${key?'':`<label>编号<input id="key" placeholder="例如 ${prefix}01" autocapitalize="characters" autocomplete="off"></label>`}${fields[page].map((f,i)=>control(f,'f'+i,old)).join('')}</div><div class="actions"><button class="primary" id="save">保存记录</button><button onclick="render()">取消</button></div>`;draw();$('save').onclick=()=>{let k=key||$('key').value.trim().toUpperCase();let re={mud:/^M\d{2,}$/,glaze:/^[A-Z]\d{2,}(V\d{2,})?$/,fire:/^F\d{2,}$/}[page];if(!key&&(!re.test(k)||k==='W00'||db[page][k]))return notifyUser('编号格式不正确、已存在或为保留编号');let v={...old};fields[page].forEach((f,i)=>v[f]=$('f'+i).value);if(!readControls(v))return;if(change(n=>n[page][k]=v)){remember(page,v);render()}}}
-function batch(){let opts=k=>Object.keys(db[k]).sort().map(x=>`<option value="${esc(x)}">${esc(x)} ${esc(db[k][x]['名称']||'')}</option>`).join('');$('main').innerHTML=`<button class="back" onclick="go('tiles')">${icon('back')} 返回试片</button>`+header('NEW BATCH','批量建档','同一泥料、同一窑次，多种釉料')+`<h3 class="section-title">01　固定实验条件</h3><div class="form-fields"><label>泥料<select id="m">${opts('mud')||'<option value="">请先新增泥料</option>'}</select></label><label>烧制批次<select id="f">${opts('fire')||'<option value="">请先新增烧制记录</option>'}</select></label></div><h3 class="section-title">02　选择釉料</h3><label>釉料<select id="g" onchange="batchCount()"><option value="">请选择釉料</option>${opts('glaze')}<option value="W00">W00 · 不施釉对照</option></select></label><button onclick="addGlaze()">添加另一种釉料</button><div id="moreGlazes"></div><p class="selection-count" id="batchCount" aria-live="polite">已选择 0 种釉料</p><button class="primary wide" onclick="create()">生成试片档案</button><p class="hint">已有的试片编号会自动跳过，不覆盖历史记录。</p>`;batchCount()}function addGlaze(){let l=document.createElement('label');l.textContent='附加釉料';let s=$('g').cloneNode(true);s.removeAttribute('id');s.value='';l.append(s);$('moreGlazes').append(l)}
+function render(){applyLanguage();editing=false;let tabs={tiles:'试片',mud:'泥料',glaze:'釉料',fire:'烧制',backup:'设置'};
+const dock=$('nav'),active=page==='batch'?'tiles':page;
+if(!dock.childElementCount){
+  dock.innerHTML=Object.keys(tabs).map(k=>`<button type="button" onclick="go('${k}')"><span class="navicon">${icon(k)}</span><span></span></button>`).join('');
+}
+Object.entries(tabs).forEach(([key,name],i)=>{
+  const button=dock.children?.[i];
+  if(!button)return;
+  const label=tr(name);
+  if(button.lastElementChild.textContent!==label)button.lastElementChild.textContent=label;
+  if(key===active)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+});
+if(page==='batch')return batch();if(page==='backup')return backup();
+if(page==='tiles'&&!Object.keys(db.tiles).length){$('main').innerHTML=guide();return}
+const tile=page==='tiles',title=tile?'我的试片':names[page],hint=tile?'创建试片':'新增档案',act=tile?"go('batch')":"edit()",filtered=['mud','glaze','fire','tone'].some(k=>view[k]);
+$('main').innerHTML=`<div class="heading"><h1>${title}</h1><button class="new-record" aria-label="${hint}" title="${hint}" onclick="${act}">${icon('plus')}</button></div><div class="searchbar"><label class="search">${icon('search')}<input id="q" type="search" placeholder="${tile?'搜索编号、泥料或釉料':'搜索名称或编号'}" aria-label="${tile?'搜索编号、泥料或釉料':'搜索名称或编号'}" oninput="filter()"></label>${tile?'<button class="filter-open" aria-label="筛选与排序" aria-controls="filter-panel" aria-expanded="'+filtered+'" onclick="toggleFilters(this)">'+icon('filter')+'</button>':''}</div>${tile?facets().replace('<details class="filterbox">','<details open id="filter-panel" class="filterbox" '+(filtered?'':'hidden')+'>'):''}<div class="list-heading"><h2>${tile?'全部试片':'全部档案'}</h2><span class="counter" id="resultCount" aria-live="polite"></span>${tile?'<div id="tools"></div>':''}</div><div id="items"></div>`;filter()}
+const tilePalette=['#D9B8F3','#DFF37D','#4558C8','#EE5E37']
+function related(k){
+ const [m,g,f]=k.split('-')
+ return [db.mud[m]?.名称||m,g==='W00'?tr('不施釉'):db.glaze[g]?.名称||g,db.fire[f]||{}]
+}
+function hasResult(v){
+ return !!v.photoIds?.length||[...fields.tiles,'施釉方式','厚度'].some(f=>String(v[f]??'').trim())
+}
+function flowLabel(value){
+ return value?(english?'Fluidity: '+tr(String(value)):'流动性'+value):''
+}
+function tileCard(k,v,rank){
+ const [clay,glaze,fire]=related(k),i=rank<0?-1:rank%4
+ const date=String(fire.日期||'').slice(0,10)
+ const temp=String(fire.釉烧温度||'').trim()
+ const heat=temp&&/^\d+(?:\.\d+)?$/.test(temp)?temp+' °C':temp
+ const firing=[date,heat,v.窑内位置&&tr(String(v.窑内位置))].filter(Boolean).join('  ·  ')
+ const application=String(v.施釉方式及厚度||v.施釉方式||'').replace(/^(浸釉|淋釉|刷釉|喷釉) (.+)$/,(_,m,t)=>tr(m)+' '+tr(t))
+ const detail=[application,v.缺陷&&(english?'Defect: ':'缺陷：')+v.缺陷].filter(Boolean).join('  ·  ')
+ const tags=[v.色调,v.光泽,v.表面质感,flowLabel(v.流动性)].filter(t=>String(t??'').trim())
+ if(!tags.length)tags.push(i<0?'待记录':'已记录')
+ return `<button class="entry tile-card${i<0?' pending':''}" style="--card:${tilePalette[i]||'#EFF0F6'};--tile-ink:${i===2?'#fff':i===3?'#151719':'#292b2d'}" data-key="${esc(k)}" onclick="openEntry(this)">
+ <span class="record-info"><span class="record-title">${esc(k)}</span>
+ <span class="materials">${esc([clay,glaze].filter(Boolean).join(' / '))}</span>
+ </span>
+ ${cover(k,v)}
+ <span class="tile-bottom">
+ ${firing?'<span class="firing">'+esc(firing)+'</span>':''}
+ ${detail?'<span class="tile-detail">'+esc(detail)+'</span>':''}
+ <span class="record-foot"><span class="tile-tags">${tags.map(t=>'<span class="tag">'+esc(tr(String(t)))+'</span>').join('')}</span>
+ <span class="round-end">${icon('right')}</span></span></span></button>`
+}
+function filter(){
+ const q=$('q').value.trim().toLowerCase(),tile=page==='tiles'
+ const results=Object.entries(db[page]).filter(([k,v])=>{
+   if(!tile)return (k+JSON.stringify(v)).toLowerCase().includes(q)
+   if(!matchesFacet(k))return false
+   if(!q)return true
+   const [clay,glaze,fire]=related(k)
+   return [k,clay,glaze,fire.日期,fire.釉烧温度,flowLabel(v.流动性),...fields.tiles.map(f=>v[f])].some(s=>String(s??'').toLowerCase().includes(q))
+ }).sort(tile?tileOrder:([a],[b])=>a.localeCompare(b))
+ $('resultCount').textContent=results.length+' 条'
+ let rank=0
+ $('items').innerHTML=results.map(([k,v])=>{
+ if(tile)return tileCard(k,v,hasResult(v)?rank++:-1)
+ const old=recordView(page,v),title=v.名称||(page==='fire'&&v.日期)||k
+ const info=(page==='fire'?[v.窑炉,v.烧制氛围&&tr(v.烧制氛围),v.釉烧温度,v.保温时间]:[old.品牌,old.类型,page==='glaze'&&flowLabel(v.流动性)]).filter(Boolean).join(' · ')
+ return `<button class="entry" style="--card:${sheetColors[page]}" data-key="${esc(k)}" onclick="openEntry(this)"><span class="record-info"><span class="record-top">${esc(title===k?tr(names[page]):k)}</span><span class="record-title">${esc(title)}</span></span><span class="round-end">${icon(page)}</span><span class="record-foot"><span class="tag">${esc(info||tr(Object.values(v).some(Boolean)?'已记录':'待记录'))}</span><span class="round-end">${icon('right')}</span></span></button>`
+}).join('')||(tile&&!Object.keys(db.tiles).length&&!q?guide():`<div class="empty">${icon(page)}<h3>${Object.keys(db[page]).length?'没有匹配的档案':'还没有档案'}</h3><p>${Object.keys(db[page]).length?'试试其他关键词或筛选条件。':'点右上角的加号，建立第一条记录。'}</p></div>`);if(tile)paintSelection()}
+function edit(key){editing=true;let old=recordView(page,!key&&page==='fire'?{窑炉:'SHIMPO DUB-07',烧制氛围:'氧化'}:db[page][key]||{}),prefix={mud:'M',glaze:'K',fire:'F'}[page];$('main').innerHTML=`<button class="back" aria-label="返回档案" onclick="render()">${icon('back')}</button>`+header('RECORD',key?esc(key):'新增档案',key?'编辑实验记录':tr(names[page])+' · '+tr('新建记录'))+`<div class="form-sheet form-fields">${key?'':`<label>编号<input id="key" placeholder="例如 ${prefix}01" autocapitalize="characters" autocomplete="off"></label>`}${fields[page].map((f,i)=>control(f,'f'+i,old)).join('')}${page==='tiles'?photoField():''}</div><div class="actions"><button class="primary" id="save">保存记录</button><button onclick="render()">取消</button></div>`;draw();if(page==='fire')showPresets();if(page==='tiles')setupPhotos(old);$('save').onclick=async function(){let k=key||$('key').value.trim().toUpperCase();let re={mud:/^M\d{2,}$/,glaze:/^[A-Z]\d{2,}(V\d{2,})?$/,fire:/^F\d{2,}$/}[page];if(!key&&(!re.test(k)||k==='W00'||db[page][k]))return notifyUser('编号格式不正确、已存在或为保留编号');let v={...old};fields[page].forEach((f,i)=>v[f]=$('f'+i).value);if(!readControls(v))return;
+if(page==='tiles'){
+ const box=$('photos')
+ if(box.photos.length||old.photoIds?.length){
+  const next=JSON.parse(JSON.stringify(db))
+  next.tiles[k]={...v,images:box.photos}
+  this.disabled=true
+  const ok=await saveWithPhotos(next,()=>box.isConnected)
+  this.disabled=false
+  if(ok&&box.isConnected){remember('tiles',v);render()}
+  return
+ }
+}
+if(change(n=>n[page][k]=v)){remember(page,v);render()}}}
+function batch(){let opts=k=>Object.keys(db[k]).sort().map(x=>`<option value="${esc(x)}">${esc(x)} ${esc(db[k][x]['名称']||'')}</option>`).join('');$('main').innerHTML=`<button class="back" aria-label="返回试片" onclick="go('tiles')">${icon('back')}</button>`+header('NEW BATCH','批量建档','同一泥料、同一窑次，多种釉料')+`<h3 class="section-title">01　固定实验条件</h3><div class="form-fields"><label>泥料<select id="m">${opts('mud')||'<option value="">请先新增泥料</option>'}</select></label><label>烧制批次<select id="f">${opts('fire')||'<option value="">请先新增烧制记录</option>'}</select></label></div><h3 class="section-title">02　选择釉料</h3><label>釉料<select id="g" onchange="batchCount()"><option value="">请选择釉料</option>${opts('glaze')}<option value="W00">W00 · 不施釉对照</option></select></label><button onclick="addGlaze()">添加另一种釉料</button><div id="moreGlazes"></div><p class="selection-count" id="batchCount" aria-live="polite">已选择 0 种釉料</p><button class="primary wide" onclick="create()">生成试片档案</button><p class="hint">已有的试片编号会自动跳过，不覆盖历史记录。</p>`;batchCount()}function addGlaze(){let l=document.createElement('label');l.textContent='附加釉料';let s=$('g').cloneNode(true);s.removeAttribute('id');s.value='';l.append(s);$('moreGlazes').append(l)}
 function glazes(){return [...new Set([...document.querySelectorAll('#g,#moreGlazes select')].map(s=>s.value).filter(Boolean))]}
 function batchCount(){$('batchCount').textContent='已选择 '+glazes().length+' 种釉料'}
 function create(){let m=$('m').value,f=$('f').value,g=glazes();if(!m||!f||!g.length)return notifyUser('请选择泥料、烧制批次和釉料');let added=0;if(change(n=>{for(const w of g){let k=[m,w,f].join('-');if(!Object.hasOwn(n.tiles,k)){n.tiles[k]={createdAt:Date.now()};added++}}})){notifyUser('新增 '+added+' 块，已有编号自动跳过');go('tiles')}}
-function backup(){$('main').innerHTML=header('PREFERENCES','设置','外观与本地档案')+`<label class="panel language">语言<select id="lang" onchange="language(this.value)"><option value="zh" ${english?'':'selected'}>简体中文</option><option value="en" ${english?'selected':''}>English</option></select></label><details class="appearance panel"><summary>外观 <small>显示模式 · 状态栏</small></summary><section class="form-fields"><label class="switch">沉浸式状态栏<input type="checkbox" ${immersive?'checked':''} onchange="immersive=this.checked;localStorage.setItem('immersive',immersive);theme()"></label><small>让状态栏与页面同色，时间和通知仍然可见。</small><label>显示模式<select onchange="pref('mode',this.value)">${options(['跟随系统','浅色','深色'],mode)}</select></label></section></details><h3 class="section-title">数据管理</h3><div class="panel"><p>卸载应用可能丢失记录。建议在应用升级或更换手机前导出 JSON 备份。</p></div><h3 class="section-title">备份与导出</h3><div class="data-group"><button class="data-action" onclick="exportJson()">${icon('download')}<span class="entry-text">JSON 备份<small>导出全部试片和关联档案</small></span>${icon('right')}</button><button class="data-action" onclick="importJson()">${icon('upload')}<span class="entry-text">恢复备份<small>导入 JSON，确认后覆盖当前记录</small></span>${icon('right')}</button><button class="data-action" onclick="csv()">${icon('table')}<span class="entry-text">CSV 导出<small>导出试片效果记录，便于表格分析</small></span>${icon('right')}</button></div><input type="file" id="file" accept=".json" hidden><h3 class="section-title">关于试片</h3><p class="muted">Glaze Archive · 0.3.1 · 离线材料档案</p>`;$('file').onchange=async e=>{if(e.target.files[0])restoreData(await e.target.files[0].text())}}
-function saveFile(data,name,type){if(window.Native)return Native.save(data,name);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function exportJson(){saveFile(JSON.stringify(db,null,2),'glaze-backup.json','application/json')}function importJson(){if(window.Native)Native.restore();else $('file').click()}function restoreData(s){try{let n=JSON.parse(s);if(!['mud','glaze','fire','tiles'].every(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&Object.values(n[k]).every(v=>v&&typeof v==='object'&&!Array.isArray(v))))throw Error();if(askUser('恢复将覆盖当前全部档案，继续？')&&commit(n))render()}catch(e){notifyUser('备份格式无效')}}function csv(){let quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let rows=[['编号',...fields.tiles],...Object.entries(db.tiles).map(([k,v])=>[k,...fields.tiles.map(f=>v[f])])];saveFile('\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'glaze-tiles.csv','text/csv')}
+function backup(){$('main').innerHTML=header('PREFERENCES','设置','')+`<div class="settings"><h3 class="section-title">外观</h3><label class="setting-row">语言<select id="lang" onchange="language(this.value)"><option value="zh" ${english?'':'selected'}>简体中文</option><option value="en" ${english?'selected':''}>English</option></select></label><label class="setting-row">显示模式<select onchange="pref('mode',this.value)">${options(['跟随系统','浅色','深色'],mode)}</select></label><label class="setting-row switch"><span>沉浸式状态栏</span><input type="checkbox" role="switch" aria-describedby="barHint" ${immersive?'checked':''} onchange="immersive=this.checked;localStorage.setItem('immersive',immersive);theme()"></label><small id="barHint">让状态栏与页面同色，时间和通知仍然可见。</small><h3 class="section-title">数据管理</h3><p class="muted">卸载应用可能丢失记录。建议在应用升级或更换手机前导出 JSON 备份。</p><h3 class="section-title">备份与导出</h3><div class="data-group"><button class="data-action" onclick="exportJson()">${icon('download')}<span class="entry-text">JSON 备份<small>导出全部试片和关联档案</small></span>${icon('right')}</button><button class="data-action" onclick="importJson()">${icon('upload')}<span class="entry-text">恢复备份<small>导入 JSON，确认后覆盖当前记录</small></span>${icon('right')}</button><button class="data-action" onclick="csv()">${icon('table')}<span class="entry-text">CSV 导出<small>导出试片效果记录，便于表格分析</small></span>${icon('right')}</button></div><input type="file" id="file" accept=".json" hidden><h3 class="section-title">关于试片</h3><div class="about-tile"><img width="64" height="64" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M29%200H71Q100%200%20100%2029V71Q100%20100%2071%20100H29Q0%20100%200%2071V29Q0%200%2029%200Z%22%2F%3E%3Cpath%20fill%3D%22%23DFF37D%22%20d%3D%22M15%2046%20Q14%2048%2016.5%2048%20H45%20Q47%2048%2046.2%2045.6%20L34%2016%20Q33%2013.6%2031.6%2016%20Q23%2026%2015%2046Z%22%2F%3E%3Cpath%20fill%3D%22%23EE5E37%22%20d%3D%22M61%2015H76Q85%2015%2085%2024V38Q85%2047%2076%2047H61Q52%2047%2052%2038V24Q52%2015%2061%2015Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M66.3%2021.6%20A2.2%202.2%200%201%200%2070.7%2021.6%20A2.2%202.2%200%201%200%2066.3%2021.6Z%22%2F%3E%3Cpath%20fill%3D%22%234558C8%22%20d%3D%22M14%2068.5%20A16.5%2016.5%200%201%200%2047%2068.5%20A16.5%2016.5%200%201%200%2014%2068.5Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M19%2068.5%20C19%2061.9%2024%2057%2030.5%2057%20C32.2%2057%2032.2%2059.2%2030.5%2059.3%20C25.3%2059.5%2021.5%2063.4%2021.3%2068.5%20C21.2%2070.2%2019%2070.2%2019%2068.5Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B8F3%22%20d%3D%22M59.6%2059.6%20C60%2048.6%2077%2048.6%2077.4%2059.6%20C88.4%2060%2088.4%2077%2077.4%2077.4%20C77%2088.4%2060%2088.4%2059.6%2077.4%20C48.6%2077%2048.6%2060%2059.6%2059.6Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M63%2068.5%20A5.5%205.5%200%201%200%2074%2068.5%20A5.5%205.5%200%201%200%2063%2068.5Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B8F3%22%20d%3D%22M64.5%2068.5%20A4%204%200%201%200%2072.5%2068.5%20A4%204%200%201%200%2064.5%2068.5Z%22%2F%3E%3C%2Fsvg%3E"><p class="muted">Glaze Archive · 0.3.2 · 独属于陶瓷艺术家的离线试片档案管理APP</p></div></div>`;$('file').onchange=async e=>{if(e.target.files[0])restoreData(await e.target.files[0].text())}}
+function saveFile(data,name,type){if(window.Native)return Native.save(data,name);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function exportJson(){try{saveFile(JSON.stringify(await backupDocument(),null,2),'glaze-backup.json','application/json')}catch{notifyUser('照片读取失败，未导出备份。')}}function importJson(){if(window.Native)Native.restore();else $('file').click()}function restoreData(s){try{let n=JSON.parse(s);if(!['mud','glaze','fire','tiles'].every(k=>n[k]&&typeof n[k]==='object'&&!Array.isArray(n[k])&&Object.values(n[k]).every(v=>v&&typeof v==='object'&&!Array.isArray(v))))throw Error();preparePhotos(n);askUser('恢复将覆盖当前全部档案，继续？',async()=>{if(await saveWithPhotos(normalizeGloss(n)))render()})}catch(e){notifyUser('备份格式无效')}}function csv(){let quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let rows=[['编号',...fields.tiles],...Object.entries(db.tiles).map(([k,v])=>[k,...fields.tiles.map(f=>v[f])])];saveFile('\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'glaze-tiles.csv','text/csv')}
 const options=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+' value="'+esc(x)+'">'+esc(x||'请选择')+'</option>').join('');
 let immersive=localStorage.getItem('immersive')!=='false';let mode=localStorage.getItem('mode')||'跟随系统';const media=matchMedia('(prefers-color-scheme: dark)');
 function theme(){let dark=mode==='深色'||(mode==='跟随系统'&&(window.Native?.nightMode?window.Native.nightMode():media.matches)),r=document.documentElement;r.dataset.dark=dark;r.style.colorScheme=dark?'dark':'light';if(window.Native?.bars)Native.bars(immersive,dark)}
 function pref(k,v){if(k!=='mode')return;localStorage.setItem(k,v);mode=v;theme()}media.addListener(theme);theme();
-const tones={'白':'#eeeae0','灰':'#999791','黑':'#343433','红':'#ac5051','橙':'#d38a4d','黄':'#d7b752','绿':'#799569','青':'#71a5a2','蓝':'#6789b3','紫':'#9c83a6','棕':'#937258'};
+// UI swatches only. Stored values remain the original colour names.
+const tones={'白':'#F7F5EF','灰':'#989CA3','黑':'#383941','红':'#BC6265','橙':'#D88B60','黄':'#DCB958','绿':'#76966D','青':'#62A6A0','蓝':'#647FBA','紫':'#987BAF','棕':'#906653'};
+function atmosphereChanged(input){
+ const v=input.checked?'氧化':'还原'
+ input.value=v
+ input.previousElementSibling.textContent=tr(v)
+}
 function control(f,id,o){let v=o[f]||'',hidden='<input type="hidden" id="'+id+'" value="'+esc(v)+'">',select=a=>'<label>'+f+'<select id="'+id+'">'+options([...new Set(['',...a,...(v?[v]:[])])],v)+'</select></label>';
-if(f==='泥胎颜色')return select(['浅色','中性','深色']);if(f==='光泽')return select(['无光','腊光','丝光','柔光','亮光']);if(f==='窑内位置')return select(['上层','中层','下层']);
+if(f==='遮盖力'){
+ const levels=['强','中','弱']
+ return '<label>遮盖力<select id="'+id+'"><option disabled hidden '+(levels.includes(v)?'':'selected')+' value="'+esc(v)+'">'+esc(v||'请选择')+'</option>'+options(levels,v)+'</select></label>'
+}
+if(f==='流动性'){
+ const levels=['无','弱','中','强']
+ return '<label>流动性<select id="'+id+'"><option disabled hidden '+(levels.includes(v)?'':'selected')+' value="">请选择</option>'+options(levels,v)+'</select></label>'
+}
+if(f==='烧制氛围'){
+ const state=v==='还原'?'还原':'氧化'
+ return '<label class="switch atmosphere"><span>烧制氛围</span><span class="kiln-state" aria-live="polite">'+tr(state)+'</span><input type="checkbox" role="switch" id="'+id+'" value="'+state+'" '+(state==='氧化'?'checked':'')+' onchange="atmosphereChanged(this)"></label>'
+}
+if(f==='泥胎颜色')return select(['浅色','中性','深色']);if(f==='光泽')return select(['无光','蜡光','丝光','柔光','亮光']);if(f==='窑内位置')return select(['上层','中层','下层']);
 if(f==='日期')return '<label>烧制日期与时间'+hidden+'<input type="datetime-local" value="'+esc(v.length===10?v+'T00:00':v)+'" onchange="$(\''+id+'\').value=this.value"></label>'+(v?'<small>原记录：'+esc(v)+'</small>':'');
 if(f==='色调')return '<fieldset><legend>色调</legend>'+hidden+'<div class="swatches">'+Object.entries(tones).map(([n,c])=>'<button data-tone="'+n+'" aria-pressed="'+(v===n)+'" onclick="tone(this,\''+id+'\')" style="--chip:'+c+'">'+n+'</button>').join('')+'</div><small id="toneName">'+esc(v||'未选择')+'</small></fieldset>';
 if(f==='施釉方式及厚度')return '<fieldset><legend>施釉</legend>'+hidden+'<label>方式<select id="method" onchange="thick()">'+options(['','浸釉','淋釉','刷釉','喷釉'],o['施釉方式'])+'</select></label><label>厚度 <output id="amount">'+esc(o['施釉方式']?(o['厚度']||1)+(o['施釉方式']==='刷釉'?' 层':' mm'):'请选择方式')+'</output><input type="range" min="1" max="5" step="1" '+(o['施釉方式']?'':'disabled')+' id="thickness" value="'+esc(o['厚度']||1)+'" oninput="thick()"></label>'+(v?'<small>原记录：'+esc(v)+'</small>':'')+'</fieldset>';
-if(f==='升温曲线')return '<fieldset><legend>升温曲线</legend>'+hidden+'<small>按顺序配置每段时长和终点温度</small><div id="stages">'+(Array.isArray(o.stages)?o.stages.map(s=>stage(s.minutes,s.temp)).join(''):'')+'</div><button onclick="addStage()">＋ 添加阶段</button><svg id="plot" viewBox="0 0 340 195" role="img" aria-label="累计时间与温度曲线"></svg><div id="schedule"></div>'+(v?'<small>原记录：'+esc(v)+'</small>':'')+'</fieldset>';
+if(f==='升温曲线')return '<fieldset><legend>升温曲线</legend>'+hidden+'<div id="curves"></div><small>按顺序配置每段时长和终点温度</small><div id="stages">'+(Array.isArray(o.stages)?o.stages.map(s=>stage(s.minutes,s.temp)).join(''):'')+'</div><div class="curve-actions"><button onclick="addStage()">＋ 添加阶段</button><button onclick="saveCurve()">另存为预设</button></div><svg id="plot" viewBox="0 0 340 195" role="img" aria-label="累计时间与温度曲线"></svg><div id="schedule"></div>'+(v?'<small>原记录：'+esc(v)+'</small>':'')+'</fieldset>';
 if(!['配方及比例','烧成特性','缺陷','备注','表面质感'].includes(f)&&!String(v).includes('\n'))return '<div class="suggest"><label for="'+id+'">'+f+'</label><input type="text" id="'+id+'" data-field="'+f+'" autocomplete="off" oninput="suggest(this)" onfocus="suggest(this)" onblur="closeHints(this)" value="'+esc(v)+'"><div class="hints" id="'+id+'Hints" hidden></div></div>';return '<label>'+f+'<textarea rows="'+(f==='备注'||f.includes('配方')?4:2)+'" id="'+id+'">'+esc(v)+'</textarea></label>'}
 function tone(b,id){$(id).value=b.dataset.tone;$('toneName').textContent=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
 function thick(){let m=$('method').value;$('thickness').disabled=!m;$('amount').textContent=m?$('thickness').value+(m==='刷釉'?' 层':' mm'):'请选择方式';$('method').dataset.changed='1'}
+function usableCurve(rows){
+ return Array.isArray(rows)&&rows.length>0&&rows.every(r=>Number.isInteger(r?.minutes)&&r.minutes>0&&Number.isFinite(r.temp))
+}
+function presets(){
+ return Array.isArray(db.curvePresets)?db.curvePresets:[]
+}
+function showPresets(){
+ const box=$('curves')
+ if(!box)return
+ box.replaceChildren()
+ presets().forEach((preset,i)=>{
+  if(!usableCurve(preset.stages))return
+  const row=document.createElement('div'),apply=document.createElement('button'),remove=document.createElement('button')
+  row.className='curve-row'
+  const a=preset.stages
+  apply.textContent=preset.name+' · '+a.reduce((s,p)=>s+p.minutes,0)+' min · '+Math.max(...a.map(p=>p.temp))+' °C'
+  apply.title=tr('应用预设')
+  apply.onclick=()=>{
+   const load=()=>{$('stages').innerHTML=a.map(p=>stage(p.minutes,p.temp)).join('');draw()}
+   if(stages().length)askUser('替换当前升温曲线？',load);else load()
+  }
+  remove.textContent='×';remove.setAttribute('aria-label',tr('删除预设')+' '+preset.name)
+  remove.onclick=()=>askUser('删除此预设？已保存的烧制记录不会改变。',()=>{if(change(n=>n.curvePresets.splice(i,1)))showPresets()})
+  row.append(apply,remove);box.append(row)
+ })
+}
+function saveCurve(){
+ const a=stages()
+ if(!usableCurve(a))return notifyUser('请先填写完整的升温阶段。')
+ const d=dialog('notice',tr('另存为预设'))
+ d.innerHTML='<label>预设名称<input id="curveName" maxlength="40" autofocus></label><div class="actions"><button onclick="dismiss()">取消</button><button class="primary">保存预设</button></div>'
+ const input=$('curveName')
+ input.value=($('main').querySelector('h1').textContent.match(/^F\d+$/)?.[0]||tr('升温曲线'))+' · '+(presets().length+1)
+ const store=()=>{
+  const name=input.value.trim()
+  if(!name){input.focus();return}
+  const i=presets().findIndex(p=>p.name===name)
+  const write=()=>{if(change(n=>{
+   if(!Array.isArray(n.curvePresets))n.curvePresets=[]
+   n.curvePresets[i<0?n.curvePresets.length:i]={name,stages:a}
+  }))showPresets()}
+  dismiss()
+  if(i<0)write();else askUser('覆盖同名预设？',write)
+ }
+ d.querySelector('.primary').onclick=store
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)store()}
+ d.showModal();input.select()
+}
+
+// Photos live outside the small localStorage metadata quota.
+let photoDB
+function photoStore(){
+ if(!photoDB)photoDB=new Promise((ok,fail)=>{
+  const request=indexedDB.open('glaze-archive-photos',1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('photos')
+  request.onsuccess=()=>ok(request.result)
+  request.onerror=()=>fail(request.error)
+ })
+ return photoDB
+}
+async function photoTransaction(mode,run){
+ const connection=await photoStore()
+ return new Promise((ok,fail)=>{
+  const tx=connection.transaction('photos',mode)
+  tx.oncomplete=()=>ok()
+  tx.onabort=()=>fail(tx.error)
+  run(tx.objectStore('photos'))
+ })
+}
+const jpeg=s=>typeof s==='string'&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(s)
+async function readPhoto(id){
+ let data
+ await photoTransaction('readonly',s=>{s.get(id).onsuccess=e=>data=e.target.result})
+ if(!jpeg(data))throw Error('photo missing')
+ return data
+}
+function discardPhotos(ids){
+ if(ids.length)photoTransaction('readwrite',s=>ids.forEach(id=>s.delete(id))).catch(()=>{})
+}
+function photoIds(data){return new Set(Object.values(data.tiles).flatMap(t=>t.photoIds||[]))}
+async function saveWithPhotos(next,keep=()=>true){
+ const added=[],before=db
+ try{
+  const pending=[]
+  for(const row of Object.values(next.tiles)){
+   if(!Array.isArray(row.images))continue
+   row.photoIds=row.images.map(p=>{
+    if(p.id)return p.id
+    if(!jpeg(p.src))throw Error('image')
+    const id=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+    added.push(id);pending.push([id,p.src]);return id
+   })
+   delete row.images
+  }
+  if(pending.length)await photoTransaction('readwrite',s=>pending.forEach(([id,src])=>s.add(src,id)))
+  if(db!==before||!keep()||!commit(next)){discardPhotos(added);return false}
+  const used=photoIds(next)
+  discardPhotos([...photoIds(before)].filter(id=>!used.has(id)))
+  return true
+ }catch(e){notifyUser('照片保存失败，请检查本机存储空间。');return false}
+}
+async function backupDocument(){
+ const out=JSON.parse(JSON.stringify(db))
+ for(const row of Object.values(out.tiles)){
+  if(row.photoIds?.length)row.photos=await Promise.all(row.photoIds.map(readPhoto))
+  delete row.photoIds
+ }
+ return out
+}
+function preparePhotos(n){
+ if(n.curvePresets!==undefined&&(!Array.isArray(n.curvePresets)||!n.curvePresets.every(p=>typeof p?.name==='string'&&usableCurve(p.stages))))throw Error()
+ for(const row of Object.values(n.tiles)){
+  if(row.photoIds?.length||row.images!==undefined)throw Error()
+  if(row.photos!==undefined){
+   if(!Array.isArray(row.photos)||!row.photos.every(jpeg))throw Error()
+   row.images=row.photos.map(src=>({src}));delete row.photos
+  }
+ }
+ return n
+}
+function resizePhoto(source,w,h){
+ const scale=Math.min(1,1600/Math.max(w,h))
+ const canvas=document.createElement('canvas')
+ canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale))
+ const ctx=canvas.getContext('2d')
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)
+ ctx.drawImage(source,0,0,canvas.width,canvas.height)
+ return canvas.toDataURL('image/jpeg',.88)
+}
+function photoField(){
+ return '<section class="attachments"><div class="photo-grid" id="photos"></div><div class="photo-buttons"><button id="fromGallery">从图库添加</button><button id="takePhoto">拍照</button></div><input hidden id="gallery" type="file" accept="image/*" multiple><input hidden id="camera" type="file" accept="image/*" capture="environment"><small role="status" id="photoStatus"></small></section>'
+}
+function setupPhotos(old){
+ const box=$('photos'),save=$('save'),gallery=$('gallery'),camera=$('camera'),status=$('photoStatus')
+ box.photos=(old.photoIds||[]).map(id=>({id}))
+ function paint(){
+  box.replaceChildren()
+  for(const p of box.photos){
+   const frame=document.createElement('div'),open=document.createElement('button'),remove=document.createElement('button')
+   const img=new Image();img.alt=tr('试片照片');open.append(img)
+   if(p.src)img.src=p.src
+   else readPhoto(p.id).then(src=>{p.src=src;img.src=src}).catch(()=>status.textContent=tr('部分照片读取失败'))
+   open.onclick=()=>{
+    if(!p.src)return
+    const d=dialog('photo-view',tr('试片照片'))
+    const close=document.createElement('button')
+    close.textContent=tr('关闭');close.onclick=dismiss
+    d.append(img.cloneNode(),close);d.showModal()
+   }
+   remove.textContent='×';remove.setAttribute('aria-label',tr('移除照片'))
+   remove.onclick=()=>{box.photos=box.photos.filter(v=>v!==p);paint()}
+   frame.append(open,remove);box.append(frame)
+  }
+ }
+ paint()
+ async function addFiles(e){
+  const files=Array.from(e.target.files);e.target.value=''
+  const controls=[save,$('fromGallery'),$('takePhoto')]
+  controls.forEach(b=>b.disabled=true);status.textContent=tr('正在处理照片…')
+  let failed=false
+  for(const file of files){
+   const url=URL.createObjectURL(file)
+   try{
+    const img=new Image();img.src=url;await img.decode()
+    if(!box.isConnected)return
+    box.photos.push({src:resizePhoto(img,img.naturalWidth,img.naturalHeight)})
+   }catch{failed=true}finally{URL.revokeObjectURL(url)}
+  }
+  paint();controls.forEach(b=>b.disabled=false)
+  status.textContent=failed?tr('部分照片无法读取，请换用 JPEG 或 PNG。'):''
+ }
+ gallery.onchange=camera.onchange=addFiles
+ $('fromGallery').onclick=()=>gallery.click()
+ $('takePhoto').onclick=async()=>{
+  if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||!navigator.mediaDevices?.getUserMedia)return camera.click()
+  const d=dialog('photo-view',tr('拍照')),video=document.createElement('video')
+  const snap=document.createElement('button'),cancel=document.createElement('button')
+  snap.textContent=tr('拍照');cancel.textContent=tr('取消');cancel.onclick=dismiss
+  video.autoplay=true;video.muted=true;video.playsInline=true;snap.disabled=true
+  video.onloadeddata=()=>snap.disabled=false
+  d.append(video,cancel,snap);d.showModal()
+  let stream
+  const stop=()=>stream?.getTracks().forEach(t=>t.stop())
+  d.addEventListener('close',stop)
+  snap.onclick=()=>{box.photos.push({src:resizePhoto(video,video.videoWidth,video.videoHeight)});stop();dismiss();paint()}
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1600}},audio:false})
+   if(!d.open){stop();return}
+   video.srcObject=stream
+  }catch{stop();if(d.open)notifyUser('未能打开相机，请检查权限或从图库添加。')}
+ }
+}
+
 function stage(m,t){return '<div class="stage"><label>时长（分）<input type="number" min="1" step="1" value="'+esc(m)+'" oninput="draw()"></label><label>终温（℃）<input type="number" step="any" value="'+esc(t)+'" oninput="draw()"></label><button aria-label="删除阶段" onclick="this.parentNode.remove();draw()">×</button></div>'}
 function addStage(){$('stages').insertAdjacentHTML('beforeend',stage(60,600));draw()}
 function stages(){return [...document.querySelectorAll('.stage')].map(el=>({minutes:el.children[0].lastChild.valueAsNumber,temp:el.children[1].lastChild.valueAsNumber}))}
@@ -79,11 +658,11 @@ function readControls(v){if($('method')&&$('method').dataset.changed){let m=$('m
 if($('stages')){let a=stages();if(a.some(p=>!Number.isInteger(p.minutes)||p.minutes<1||!Number.isFinite(p.temp))){notifyUser('请填写每段时长（正整数分钟）和温度');return false}if(a.length||Array.isArray(v.stages)){v.stages=a;v['升温曲线']=a.map(p=>p.minutes+'分钟 → '+p.temp+'℃').join('；')}}return true}
 function reveal(){let e=document.activeElement;if(e&&e.matches('textarea,input:not([type=hidden])')){let r=e.getBoundingClientRect(),h=window.visualViewport?.height||innerHeight;if(r.bottom>h-96||r.top<0)e.scrollIntoView({block:'center'})}}
 document.addEventListener('focusin',()=>setTimeout(reveal,220));window.visualViewport?.addEventListener('resize',reveal);window.addEventListener('resize',reveal);
-function facets(){let keys=['mud','glaze','fire'];let html=keys.map((k,i)=>{let ids=[...new Set(Object.keys(db.tiles).map(x=>x.split('-')[i]).filter(Boolean))].sort();return '<label>'+['泥料','釉料','烧制批次'][i]+'<select onchange="view.'+k+'=this.value;filter()"><option value="">全部</option>'+ids.map(id=>'<option '+(view[k]===id?'selected':'')+' value="'+esc(id)+'">'+esc(id)+' '+esc(db[k][id]?.名称||'')+'</option>').join('')+'</select></label>'}).join('');return '<details class="filterbox"><summary>筛选与排序</summary><div class="facets">'+html+'<label>排序<select onchange="view.sort=this.value;filter()">'+Object.entries({new:'创建时间 ↓',old:'创建时间 ↑',az:'名称 A–Z',za:'名称 Z–A'}).map(([k,v])=>'<option '+(view.sort===k?'selected':'')+' value="'+k+'">'+v+'</option>').join('')+'</select></label></div></details>'}
-function matchesFacet(k){let a=k.split('-');return ['mud','glaze','fire'].every((x,i)=>!view[x]||a[i]===view[x])}
-function tileOrder([k,a],[l,b]){let cmp=(x,y)=>String(x).localeCompare(String(y),'zh-CN',{numeric:true});if(['az','za'].includes(view.sort))return (cmp(a.名称||k,b.名称||l)||cmp(k,l))*(view.sort==='az'?1:-1);let x=Number(a.createdAt)||0,y=Number(b.createdAt)||0;return (!x)-(!y)||(x-y)*(view.sort==='new'?-1:1)||cmp(k,l)}
-function cover(k,v){let [m,g]=k.split('-'),body=({'浅色':'#e1d6c3','中性':'#b29a7e','深色':'#695344'})[db.mud[m]?.泥胎颜色]||'#cfbfaa',tone=v.色调||db.glaze[g]?.色调,glaze=g==='W00'?body:Object.hasOwn(tones,tone)?tones[tone]:'#e8e5df';return '<span class="specimen" aria-hidden="true" style="--clay:'+body+';--coat:'+glaze+'"><span>'+esc(g)+'</span></span>'}
-function appBack(){if(managing){manage(false);return true}if(editing){if(askUser('放弃未保存的修改并返回？'))render();return true}if(page==='backup'&&document.querySelector('details[open]')){document.querySelector('details').open=false;return true}if(page!=='tiles'){go('tiles');return true}return false}
+function facets(){let keys=['mud','glaze','fire'];let html=keys.map((k,i)=>{let ids=[...new Set(Object.keys(db.tiles).map(x=>x.split('-')[i]).filter(Boolean))].sort();return '<label>'+['泥料','釉料','烧制批次'][i]+'<select onchange="view.'+k+'=this.value;filter()"><option value="">全部</option>'+ids.map(id=>'<option '+(view[k]===id?'selected':'')+' value="'+esc(id)+'">'+esc(id)+' '+esc(db[k][id]?.名称||'')+'</option>').join('')+'</select></label>'}).join('');return '<details class="filterbox"><summary>筛选与排序</summary><div class="facets">'+html+'<label>釉料色调<select id="toneFilter" onchange="view.tone=this.value;filter()"><option value="">全部</option>'+Object.keys(tones).map(t=>'<option value="'+t+'" '+(view.tone===t?'selected':'')+'>'+tr(t)+'</option>').join('')+'</select></label><label>排序<select onchange="view.sort=this.value;filter()">'+Object.entries({new:'创建时间 ↓',old:'创建时间 ↑',az:'编号 A–Z',za:'编号 Z–A'}).map(([k,v])=>'<option '+(view.sort===k?'selected':'')+' value="'+k+'">'+v+'</option>').join('')+'</select></label></div></details>'}
+function matchesFacet(k){let a=k.split('-');return ['mud','glaze','fire'].every((x,i)=>!view[x]||a[i]===view[x])&&(!view.tone||(a[1]!=='W00'&&db.glaze[a[1]]?.色调===view.tone))}
+function tileOrder([k,a],[l,b]){let cmp=(x,y)=>String(x).localeCompare(String(y),'zh-CN',{numeric:true});if(['az','za'].includes(view.sort))return cmp(k,l)*(view.sort==='az'?1:-1);let x=Number(a.createdAt)||0,y=Number(b.createdAt)||0;return (!x)-(!y)||(x-y)*(view.sort==='new'?-1:1)||cmp(k,l)}
+function cover(k,v){let [m,g]=k.split('-'),body=({'浅色':'#EAD9C6','中性':'#BF9179','深色':'#634C4A'})[db.mud[m]?.泥胎颜色]||'#D2B8A5',tone=v.色调||db.glaze[g]?.色调,glaze=g==='W00'?body:Object.hasOwn(tones,tone)?tones[tone]:'#e8e5df';return '<span class="specimen" aria-hidden="true" style="--clay:'+body+';--coat:'+glaze+'"><span>'+esc(g)+'</span></span>'}
+function appBack(){if(popup){dismiss();return true}if(managing){manage(false);return true}if(editing){askUser('放弃未保存的修改并返回？',render);return true}if(page==='backup'&&document.querySelector('details[open]')){document.querySelector('details').open=false;return true}if(page!=='tiles'){go('tiles');return true}return false}
 const selection=new Set();let managing=false,hold=null,timer=0,suppress=null;
 function recordView(p,v){let r={...v};if(!('品牌' in r)){let old=p==='mud'?'品牌型号':p==='glaze'?'来源':'';if(old&&old in r)r.品牌=r[old]}return r}
 function cache(){try{return JSON.parse(localStorage.getItem('archive-inputs')||'{}')||{}}catch{return {}}}
@@ -93,9 +672,9 @@ function suggest(el){let list=$(el.id+'Hints'),values=hints(page,el.dataset.fiel
 function pickHint(b){let box=b.parentNode;box.previousElementSibling.value=b.textContent;box.hidden=true}
 function closeHints(el){setTimeout(()=>{let box=$(el.id+'Hints');if(box&&!box.contains(document.activeElement))box.hidden=true},120)}
 function manage(on){managing=on;if(!on)selection.clear();paintSelection()}
-function paintSelection(){let box=$('tools');if(!box)return;box.innerHTML=managing?'<span role="status">已选 '+selection.size+' 项</span><button onclick="eraseTiles()" '+(!selection.size?'disabled':'')+'>删除</button><button onclick="manage(false)">完成</button>':'<button onclick="manage(true)">管理试片</button>';for(let b of document.querySelectorAll('#items .entry')){if(managing)b.setAttribute('aria-pressed',String(selection.has(b.dataset.key)));else b.removeAttribute('aria-pressed')}}
+function paintSelection(){let box=$('tools');if(!box)return;box.innerHTML=managing?'<span role="status">已选 '+selection.size+' 项</span><button onclick="eraseTiles()" '+(!selection.size?'disabled':'')+'>删除</button><button onclick="manage(false)">完成</button>':'<button onclick="manage(true)">管理</button>';for(let b of document.querySelectorAll('#items .entry')){if(managing)b.setAttribute('aria-pressed',String(selection.has(b.dataset.key)));else b.removeAttribute('aria-pressed')}}
 function openEntry(b){if(page!=='tiles')return edit(b.dataset.key);if(suppress===b){suppress=null;return}if(!managing)return edit(b.dataset.key);let k=b.dataset.key;selection.has(k)?selection.delete(k):selection.add(k);paintSelection()}
-function eraseTiles(){let keys=[...selection];if(!keys.length||!askUser(keys.length===1?'删除试片 '+keys[0]+'？此操作不可撤销。':'删除所选 '+keys.length+' 条试片？此操作不可撤销。'))return;if(change(n=>{for(let k of keys)delete n.tiles[k]})){selection.clear();managing=false;filter()}}
+function eraseTiles(){let keys=[...selection];if(!keys.length)return;askUser(keys.length===1?'删除试片 '+keys[0]+'？此操作不可撤销。':'删除所选 '+keys.length+' 条试片？此操作不可撤销。',()=>{const oldIds=photoIds(db);if(change(n=>{for(let k of keys)delete n.tiles[k]})){const kept=photoIds(db);discardPhotos([...oldIds].filter(id=>!kept.has(id)));selection.clear();managing=false;filter()}})}
 function clearHold(){clearTimeout(timer);hold=null}
 document.addEventListener('pointerdown',e=>{clearHold();suppress=null;let b=e.target.closest('#items .entry');if(page!=='tiles'||!b||!e.isPrimary||e.button!==0)return;hold=[e.clientX,e.clientY];timer=setTimeout(()=>{selection.add(b.dataset.key);managing=true;suppress=b;paintSelection()},520)});
 document.addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold[0],e.clientY-hold[1])>10)clearHold()});for(let ev of ['pointerup','pointercancel','scroll'])document.addEventListener(ev,clearHold,true);

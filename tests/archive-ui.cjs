@@ -5,7 +5,7 @@ const ctx={document:{documentElement:{dataset:{},style:{setProperty(){}}},getEle
 vm.createContext(ctx);const run=s=>vm.runInContext(s,ctx);
 run(src);assert.ok(!src.includes('body>header'));assert.deepEqual(bars.at(-1),[true,false]);run("pref('mode','深色')");assert.deepEqual(bars.at(-1),[true,true]);run("immersive=false;theme()");assert.deepEqual(bars.at(-1),[false,true]);
 run("db={mud:{M01:{泥胎颜色:'深色'}},glaze:{W01:{色调:'蓝'}},fire:{},tiles:{'M01-W01-F01':{createdAt:5,名称:'B'},'M02-W02-F02':{createdAt:10,名称:'A'},'M01-W01-F01-A':{}}};render()");
-assert.ok(els.items.innerHTML.indexOf('M02-W02-F02')<els.items.innerHTML.indexOf('M01-W01-F01'));assert.match(els.items.innerHTML,/--clay:#695344;--coat:#6789b3/);
+assert.ok(els.items.innerHTML.indexOf('M02-W02-F02')<els.items.innerHTML.indexOf('M01-W01-F01'));assert.match(els.items.innerHTML,/--clay:#634C4A;--coat:#647FBA/);
 run("view.mud='M01';view.glaze='W01';view.fire='F01';filter()");assert.equal(els.resultCount.textContent,'2 条');run("view.sort='za';filter()");assert.ok(els.items.innerHTML.indexOf('data-key="M01-W01-F01-A"')<els.items.innerHTML.indexOf('data-key="M01-W01-F01"'));
 assert.equal(run("appBack()"),false);run("go('backup')");assert.match(els.main.innerHTML,/沉浸式状态栏/);assert.equal(run("appBack()"),true);assert.ok(!src.includes('body>header'));
 assert.match(run("control('名称','t',{})"),/type="text"/);assert.match(run("control('备注','t',{})"),/textarea/);
@@ -17,5 +17,10 @@ run("pref('accent','珊瑚橙');pref('mode','浅色')");night=true;run('theme()'
 assert.equal(run("cover('M01-W01-F01',{})"),before);console.log('PASS: Android night mode, manual override and invariant specimen colors');
 
 run("remember('mud',{品牌:'景德镇陶泥',类型:'高白泥'})");assert.equal(run("hints('mud','品牌','景德')[0]"),'景德镇陶泥');assert.equal(run("recordView('glaze',{来源:'旧品牌'}).品牌"),'旧品牌');
-run("selection.add('M01-W01-F01');manage(true)");ctx.confirm=()=>false;run("eraseTiles()");assert.ok(run("db.tiles['M01-W01-F01']"));ctx.confirm=()=>true;run("selection.add('M01-W01-F01-A');eraseTiles()");assert.equal(run("Object.keys(db.tiles).length"),1);
+run("selection.add('M01-W01-F01');manage(true)");run("askUser=(s,yes)=>{if(confirm(s))yes()}");ctx.confirm=()=>false;run("eraseTiles()");assert.ok(run("db.tiles['M01-W01-F01']"));ctx.confirm=()=>true;run("selection.add('M01-W01-F01-A');eraseTiles()");assert.equal(run("Object.keys(db.tiles).length"),1);
 assert.match(src,/glaze:\/\^\[A-Z\]/);assert.ok(!src.includes('<label>重点色'));console.log('PASS: suggestions, legacy fields, confirmed batch deletion, fixed palette and glaze prefixes');
+
+assert.equal(run("flowLabel('强')"),"流动性强");
+assert.equal(run("usableCurve([{minutes:30,temp:950}])"),true);
+assert.equal(run("view.tone='蓝';matchesFacet('M01-W01-F01')"),true);
+assert.equal(run("view.tone='青';matchesFacet('M01-W01-F01')"),false);
