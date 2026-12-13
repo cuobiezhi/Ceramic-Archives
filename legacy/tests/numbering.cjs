@@ -27,7 +27,7 @@ async function suite(){
  check(Object.keys(db.glaze).length===13&&JSON.parse(localStorage['glaze-v1']).glaze.B21,'save')
  edit();check($('key').value==='B22','after')
  render();glazeDialog();popup.querySelector('button').click();check(!popup&&Object.keys(db.glaze).length===13,'cancel')
- check(document.title.includes('Ceramic Archive'),'brand')
+ check(document.title.includes('CeramicArchives'),'brand')
  for(const n of ['花','透明']){
   edit('B02');const sw=document.querySelector('[data-tone="'+n+'"]')
   check(sw&&facets().includes(n),'palette '+n)

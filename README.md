@@ -22,6 +22,11 @@ Android 6.0 及以上 · v1.1.0 · 简体中文 / English · 离线使用
 <a id="install"></a>
 ## 获取与安装
 
+**[试·片 / CeramicArchives v1.1.0h（HTML 版 APK）](https://github.com/cuobiezhi/Ceramic-Archives/releases/tag/v1.1.0h)**
+
+使用旧版包名和原发布证书。已安装官方 v1.0.0-beta 的用户可先导出 JSON，再直接覆盖升级，无需卸载。与原生版独立存储，数据不自动同步。HTML 版源码及独立 Gradle 工程位于 [legacy](legacy/)。
+
+
 **[下载 CeramicArchives v1.1.0（Android APK）](https://github.com/webgiszxw/Ceramic-Archives/releases/tag/v1.1.0)**
 
 桌面名称随系统语言显示为 **试·片** 或 **CeramicArchives**。v1.1.0 是原生 Android 版，版本代码 12，使用独立包名 com.glazearchive.app.nativeapp，可与旧版并装。
@@ -221,7 +226,7 @@ gradle assembleDebug
 gradle assembleRelease
 ~~~
 
-主应用使用 Java、Android Views、Canvas 和 ViewPager，不加载 HTML。legacy 目录仅保存旧版参考实现与测试，不参与构建。GitHub Actions 生成未签名 APK，使用离线密钥签名并验签后上传至 Releases。
+主应用使用 Java、Android Views、Canvas 和 ViewPager，不加载 HTML。legacy 目录为单独构建的 HTML 版本，不参与原生版构建。GitHub Actions 生成未签名 APK，使用离线密钥签名并验签后上传至 Releases。
 ## 致谢
 
 感谢 **Varvara Kucherova** 与 **Perasperadastra School** 在 Behance 上分享的 [ABC app | UX / UI](https://www.behance.net/gallery/196137615/ABC-app-UX-UI)。项目的配色、圆角卡片和移动端信息层级给了「试·片」许多设计灵感。陶艺档案的交互与实现由本项目独立完成。
