@@ -26,18 +26,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Verify archive UI and render mobile previews
-        run: |
-          node tests/archive-ui.cjs
-          node tests/browser-check.cjs
-          node tests/numbering.cjs
-          node tests/interactions.cjs
-          node tests/palette.cjs
-          node tests/layers.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Archive-UI-Previews
-          path: preview-artifacts/*.png
       - name: Build unsigned release for offline signing
         run: |
           gradle assembleRelease --stacktrace
@@ -47,6 +35,10 @@ jobs:
           "$tools/zipalign" -c -v 4 dist/app-release-unsigned.apk
           "$tools/aapt" dump badging dist/app-release-unsigned.apk > dist/manifest.txt
           head -n 12 dist/manifest.txt
+          grep -F "versionName='1.1.0'" dist/manifest.txt
+          grep -F "application-label:'CeramicArchives'" dist/manifest.txt
+          grep -F "application-label-zh:'试·片'" dist/manifest.txt
+          if unzip -Z1 dist/app-release-unsigned.apk | grep -E '[.]html?$'; then exit 1; fi
           cp "$tools/lib/apksigner.jar" dist/
           (cd dist && sha256sum app-release-unsigned.apk apksigner.jar > SHA256SUMS)
       - uses: actions/upload-artifact@v4
@@ -55,3 +47,4 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+

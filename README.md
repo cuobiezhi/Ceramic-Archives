@@ -1,8 +1,8 @@
-# 试·片 · Ceramic Archives
+# 试·片 · CeramicArchives
 
 **独属于陶瓷艺术家的离线试片档案管理APP**
 
-Android 6.0 及以上 · v1.0.0-beta · 简体中文 / English · 离线使用
+Android 6.0 及以上 · v1.1.0 · 简体中文 / English · 离线使用
 
 同一款青釉，为什么上次出窑偏蓝，这次却偏绿？先找到两块试片，再看看它们用了哪批泥、施了几层釉、放在哪一层窑板上，以及两次烧制的温度和氛围有什么不同。
 
@@ -22,19 +22,11 @@ Android 6.0 及以上 · v1.0.0-beta · 简体中文 / English · 离线使用
 <a id="install"></a>
 ## 获取与安装
 
-**[下载 Ceramic Archive v1.0.0-beta（Android APK）](https://github.com/webgiszxw/Ceramic-Archives/releases/tag/v1.0.0-beta)**
+**[下载 CeramicArchives v1.1.0（Android APK）](https://github.com/webgiszxw/Ceramic-Archives/releases/tag/v1.1.0)**
 
-在发布页的 Assets 下选择 APK，而非源码压缩包。安装后桌面名称为 **Ceramic Archives**，中文项目名为「试·片」。包名保持 `com.glazearchive.app`，版本号为 `1.0.0-beta`，版本代码为 11。
+桌面名称随系统语言显示为 **试·片** 或 **CeramicArchives**。v1.1.0 是原生 Android 版，版本代码 12，使用独立包名 com.glazearchive.app.nativeapp，可与旧版并装。
 
-> **从旧版升级前，请先备份。** 在「设置 → 备份与导出」保存 JSON 到应用外，并确认文件完整且不超过 20 Mb。旧版 Debug 与本版发布签名不同，可能无法覆盖安装。请先在另一台设备验证备份能恢复，尤其是照片；未验证前不要卸载旧版。恢复会覆盖设备上的现有档案。
-
-### 本版变化
-
-- 支持复合釉实验：同组编号按底釉到面釉记录，顺序不同即为不同试片。
-- 新建泥料、釉料或烧制档案时预填下一个可用编号。长按釉料页的「＋」1.4 秒，输入字母并选择 2–10 条，可一次建好一组空白釉料档案。新前缀从 01 开始，已有前缀接最大序号。
-- 五个主页面可横向滑动。试片上的花釉、透明釉示意图和缺陷提示便于快速辨识，示意图不预测烧成效果。
-- JSON 备份自动带本地时间，例如 `Ceramic-Archives-backup-20261212183005.json`。同一会话内连续同秒导出会追加序号。
-
+> **请保留旧版。** 先在旧版「设置 → JSON 备份」导出，再在新版首页选择「从旧版 JSON 备份导入」。确认记录、照片和预设数量后再恢复。恢复将替换新版的档案，两个版本不会自动同步。CSV 不是完整备份。
 <a id="start"></a>
 ## 第一次建档：同一窑里的两款釉和一块对照
 
@@ -222,25 +214,15 @@ JSON 包含配方、备注及照片，请按私人档案妥善保存。语言、
 <a id="build"></a>
 ## 开发与构建
 
-运行环境：JDK 17、Gradle 8.9、Android SDK 35 与 Build Tools 35.0.0、Node.js 和 Chrome。可用 CHROME_BIN 指定浏览器路径。
+JDK 17、Gradle 8.9、Android SDK 35。使用 Android Studio 打开根目录并点击 Run，或执行：
 
-```sh
-git clone https://github.com/webgiszxw/Ceramic-Archives.git
-cd Ceramic-Archives
-git checkout v1.0.0-beta
-node tests/archive-ui.cjs
-node tests/browser-check.cjs
-node tests/numbering.cjs
-node tests/interactions.cjs
-node tests/palette.cjs
-node tests/layers.cjs
+~~~sh
+gradle assembleDebug
 gradle assembleRelease
-```
+~~~
 
-[主界面](app/src/main/assets/index.html) · [Android 文件及相机桥接](app/src/main/java/com/glazearchive/app/MainActivity.java) · [构建流程](.github/workflows/build.yml)
-
-Actions 生成未签名 Release 包，发布包在本地签名后上传。自编译版本需自行签名，不能用不同证书覆盖官方安装包。请勿向仓库提交密钥和口令。
-
+主应用使用 Java、Android Views、Canvas 和 ViewPager，不加载 HTML。legacy 目录仅保存旧版参考实现与测试，不参与构建。GitHub Actions 生成未签名 APK，使用离线密钥签名并验签后上传至 Releases。
 ## 致谢
 
 感谢 **Varvara Kucherova** 与 **Perasperadastra School** 在 Behance 上分享的 [ABC app | UX / UI](https://www.behance.net/gallery/196137615/ABC-app-UX-UI)。项目的配色、圆角卡片和移动端信息层级给了「试·片」许多设计灵感。陶艺档案的交互与实现由本项目独立完成。
+

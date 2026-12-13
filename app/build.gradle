@@ -1,6 +1,10 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.glazearchive.app'; compileSdk 35
- defaultConfig { applicationId 'com.glazearchive.app'; minSdk 23; targetSdk 35; versionCode 11; versionName '1.0.0-beta' }
+ defaultConfig { applicationId 'com.glazearchive.app.nativeapp'; minSdk 23; targetSdk 35; versionCode 12; versionName '1.1.0' }
+ buildTypes { debug { applicationIdSuffix '.debug'; versionNameSuffix '-preview' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
 }
 
-dependencies { implementation 'androidx.core:core:1.13.1' }
+dependencies { implementation 'androidx.viewpager:viewpager:1.0.0'; implementation 'androidx.core:core:1.13.1' }
+
+
